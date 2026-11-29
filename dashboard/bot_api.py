@@ -15,16 +15,21 @@ import requests
 log = logging.getLogger("devi.dashboard")
 
 TIMEOUT = (3.05, 10)
+# Changing the bot's profile waits for Discord (the bot gives up after 20 s), so it gets more time.
+UPLOAD_TIMEOUT = (3.05, 30)
+# Errors with HTTP 5xx that are the bot's honest answer and not a failure of the bot itself.
+PASS_THROUGH_ERRORS = {"bot_forbidden", "discord_error"}
 
 
 class BotApiError(Exception):
     """An error to show to the user: `code` is a key of dashboard.errors.* in the locales."""
 
-    def __init__(self, status: int, code: str, detail: str | None = None) -> None:
+    def __init__(self, status: int, code: str, detail: str | None = None, params: dict[str, Any] | None = None) -> None:
         super().__init__(code)
         self.status = status
         self.code = code
         self.detail = detail
+        self.params = params  # numbers and texts for the message, e.g. {"retry_after": 12}
 
 
 class BotApi:
@@ -41,6 +46,8 @@ class BotApi:
         user_id: str,
         json: Any = None,
         params: dict[str, Any] | None = None,
+        files: dict[str, Any] | None = None,
+        timeout: tuple[float, float] = TIMEOUT,
     ) -> dict[str, Any]:
         try:
             response = self._http.request(
@@ -49,7 +56,8 @@ class BotApi:
                 headers={"X-Discord-User-Id": str(user_id)},
                 json=json,
                 params=params,
-                timeout=TIMEOUT,
+                files=files,
+                timeout=timeout,
             )
         except requests.RequestException as error:
             log.warning("bot API unreachable: %s", error)
@@ -66,15 +74,17 @@ class BotApi:
         if response.status_code == 401:
             log.error("the bot API rejected our token: BOT_API_TOKEN must equal DASHBOARD_API_TOKEN of the bot")
             raise BotApiError(502, "bot_misconfigured")
-        if response.status_code >= 500:
+        if response.status_code >= 500 and payload.get("error") not in PASS_THROUGH_ERRORS:
             log.error("bot API error %s for %s %s: %s", response.status_code, method, path, payload)
             raise BotApiError(502, "bot_error")
         if response.status_code >= 400:
             detail = payload.get("detail")
+            extra = payload.get("params")
             raise BotApiError(
                 response.status_code,
                 str(payload.get("error") or "bot_error"),
                 str(detail) if detail else None,
+                extra if isinstance(extra, dict) else None,
             )
         return payload
 

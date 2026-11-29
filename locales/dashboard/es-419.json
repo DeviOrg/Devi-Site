@@ -111,6 +111,11 @@
             "name": "Idioma",
             "title": "Idioma del servidor",
             "lead": "El idioma que Devi usa para hablar en este servidor."
+        },
+        "personalization": {
+            "name": "Perfil del bot",
+            "title": "Perfil del bot",
+            "lead": "Cambia el avatar y el banner de Devi solo en este servidor. En los demás servidores se mantiene el aspecto predeterminado."
         }
     },
     "channels": {
@@ -294,6 +299,10 @@
             "ManageStickyRoles": {
                 "desc": "Configura qué roles recuerda Devi cuando un miembro se va y restaura cuando vuelve.",
                 "label": "Administrar roles persistentes"
+            },
+            "ManageBotPersonalization": {
+                "desc": "Cambia el avatar y el banner de Devi en el servidor desde el panel o con /personalization.",
+                "label": "Gestionar personalización del bot"
             }
         }
     },
@@ -350,7 +359,20 @@
         "invalid_role": "Este rol no se puede usar.",
         "role_required": "Elige un rol para este castigo.",
         "cant_send": "Devi no puede enviar mensajes en este canal. Dale los permisos Ver canal y Enviar mensajes.",
-        "invalid_locale": "Este idioma no está disponible."
+        "invalid_locale": "Este idioma no está disponible.",
+        "too_large": "El archivo es demasiado grande (máximo {max_mb} MB).",
+        "rate_limited_user": "Más despacio: espera {seconds} s antes del siguiente cambio.",
+        "rate_limited_guild": "Este servidor alcanzó el límite de {limit} cambios por {window} min. Inténtalo de nuevo en {minutes} min.",
+        "discord_rate_limited": "Discord está limitando los cambios de perfil en este momento. Inténtalo un poco más tarde.",
+        "busy": "Se está aplicando otro cambio. Inténtalo de nuevo en un momento.",
+        "bot_forbidden": "Discord rechazó el cambio: Devi no tiene el permiso necesario en este servidor.",
+        "discord_error": "Error de Discord: {error}",
+        "not_image": "Este archivo no es una imagen.",
+        "bad_format": "Formato no compatible. Usa PNG, JPEG, WEBP o GIF.",
+        "bad_animation": "Las imágenes animadas solo se admiten como GIF.",
+        "too_big_dimensions": "La imagen es demasiado grande (máximo {max_side}×{max_side} px).",
+        "too_many_frames": "Demasiados fotogramas (máximo {max_frames}).",
+        "corrupted": "El archivo está dañado o incompleto."
     },
     "thanks": {
         "kicker": "Devi ya está en tu servidor",
@@ -359,5 +381,29 @@
         "open_panel": "Abrir panel de control",
         "help": "¿Necesitas ayuda?",
         "support": "Únete al servidor de soporte"
+    },
+    "personalization": {
+        "limits": "PNG, JPEG, WEBP o GIF, hasta {max_mb} MB. Las imágenes animadas deben ser GIF.",
+        "rate": "Los cambios están limitados a {limit} cada {window} min por servidor. Restantes: {left}.",
+        "logged": "Cada cambio se registra en el canal de registros de este servidor y en el servidor de soporte de Devi, junto con una copia de la imagen.",
+        "default_image": "Predeterminado",
+        "file_label": "Archivo de imagen",
+        "no_file": "Ningún archivo elegido",
+        "upload": "Subir",
+        "reset": "Restablecer",
+        "reset_all": "Restablecer avatar y banner",
+        "reset_done": "Se restableció el aspecto predeterminado",
+        "avatar": {
+            "title": "Avatar",
+            "alt": "Avatar de Devi en este servidor",
+            "hint": "Las imágenes cuadradas funcionan mejor.",
+            "saved": "Avatar actualizado"
+        },
+        "banner": {
+            "title": "Banner",
+            "alt": "Banner de Devi en este servidor",
+            "hint": "Las imágenes anchas funcionan mejor.",
+            "saved": "Banner actualizado"
+        }
     }
 }

@@ -414,6 +414,19 @@ a.server-card__name::after {  /* the whole card is the click target */
 .sticky-role__info { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
 .sticky-role__name { font-weight: 600; overflow-wrap: anywhere; }
 .sticky-role__warning { color: var(--warn); font-size: 0.8rem; }
+
+/* ---------- bot profile (avatar, banner) ---------- */
+
+.persona-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.persona { display: grid; gap: 12px; align-content: start; padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface-2); }
+.persona__title { margin: 0; font-size: 1rem; }
+.persona__img { display: block; border: 1px solid var(--line); background: var(--surface); object-fit: cover; }
+.persona__img--avatar { width: 96px; height: 96px; border-radius: 50%; }
+.persona__img--banner { width: 100%; aspect-ratio: 17 / 6; border-radius: 12px; }
+.persona__img--empty { display: grid; place-items: center; padding: 8px; color: var(--ink-muted); font-size: 0.8rem; text-align: center; }
+.persona__file { max-width: 100%; font-size: 0.86rem; }
+.persona__picked { overflow-wrap: anywhere; }
+.persona__actions { display: flex; flex-wrap: wrap; gap: 8px; }
 }
 
 /* ---------- switches (permissions) ---------- */

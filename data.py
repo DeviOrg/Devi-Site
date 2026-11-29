@@ -193,6 +193,15 @@ COMMAND_GROUPS = [
             ("sticky_roles_list", "/sticky_roles list"),
         ],
     },
+    {
+        "id": "personalization",
+        "icon": "🎨",
+        "commands": [
+            ("personalization_avatar", "/personalization avatar"),
+            ("personalization_banner", "/personalization banner"),
+            ("personalization_reset", "/personalization reset"),
+        ],
+    },
 
     {
         "id": "user",
@@ -238,7 +247,12 @@ def localized_command_groups(lang: str) -> list[dict[str, object]]:
 
 # Feature cards on the landing page. Each id maps to "features.<id>.title"
 # and "features.<id>.text" in the locale files.
-FEATURE_IDS = ["moderation", "ai", "music", "tempvoice", "giveaways", "utils", "birthdays", "security", "control"]
+FEATURE_IDS = [
+    "moderation", "ai", "music",
+    "tempvoice", "giveaways", "utils",
+    "birthdays", "security", "control",
+    "triggers", "media", "personalization",
+]  # a multiple of 3: the landing page lays the cards out in 3 columns
 
 
 def command_count() -> int:

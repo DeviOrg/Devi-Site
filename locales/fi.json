@@ -45,7 +45,7 @@
     },
     "features": {
         "title": "Mitä Devi osaa",
-        "subtitle": "Kuusitoista komento-osiota, jotka kattavat lähes kaiken, mihin yleensä tarvitaan kolme eri bottia.",
+        "subtitle": "Seitsemäntoista komento-osiota, jotka kattavat lähes kaiken, mihin yleensä tarvitaan kolme eri bottia.",
         "moderation": {
             "title": "Moderointi ja lokit",
             "text": "Varoitukset historioineen ja vanhan tapauksen merkinnällä, viestien poisto, hidas tila, väliaikaiset roolit sekä erillinen kanava, johon kaikki tapahtumat kirjataan."
@@ -81,6 +81,18 @@
         "security": {
             "title": "Turvallisuus",
             "text": "Suojaus viestejä lähettäviä botteja vastaan ansakanavien avulla"
+        },
+        "triggers": {
+            "title": "Automaattivastaukset",
+            "text": "Opeta Devi vastaamaan itse: kun viesti vastaa mallia, Devi lähettää satunnaisen vastauksistasi. Asetettavissa komennolla /trigger tai hallintapaneelissa."
+        },
+        "media": {
+            "title": "Lainaukset, tekstitykset ja GIFit",
+            "text": "Muuta viesti lainauskuvaksi viestin Sovellukset-valikosta, lisää kuvaan tai videoon teksti tai muunna media GIF-kuvaksi – ilman muita sovelluksia."
+        },
+        "personalization": {
+            "title": "Oma ulkoasu",
+            "text": "Anna Devi-botille oma avatar ja banneri vain omalle palvelimellesi – komennolla /personalization tai hallintapaneelissa. Muilla palvelimilla oletusulkoasu säilyy."
         }
     },
     "commands": {
@@ -109,6 +121,7 @@
         "permissions": "Oikeudet",
         "security": "Turvallisuus",
         "sticky_roles": "Pysyvät roolit",
+        "personalization": "Botin profiili",
         "user": "Muu (edellyttää lisäämistä \"Omat sovellukset\" -osioon)"
     },
     "cmd": {
@@ -192,7 +205,10 @@
         "sticky_roles_enable": "Ottaa pysyvät roolit käyttöön tai poistaa ne käytöstä tällä palvelimella",
         "sticky_roles_add": "Lisää roolin säilytettävien roolien luetteloon",
         "sticky_roles_remove": "Poistaa roolin säilytettävien roolien luettelosta",
-        "sticky_roles_list": "Näyttää pysyvien roolien asetukset ja säilytettävät roolit"
+        "sticky_roles_list": "Näyttää pysyvien roolien asetukset ja säilytettävät roolit",
+        "personalization_avatar": "Asettaa botin avatarin vain tälle palvelimelle",
+        "personalization_banner": "Asettaa botin bannerin vain tälle palvelimelle",
+        "personalization_reset": "Palauttaa botin avatarin ja/tai bannerin tällä palvelimella"
     },
     "cta": {
         "title": "Lisää Devi ja määritä se muutamassa minuutissa",

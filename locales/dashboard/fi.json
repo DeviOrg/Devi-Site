@@ -111,6 +111,11 @@
             "name": "Kieli",
             "title": "Palvelimen kieli",
             "lead": "Kieli, jolla Devi puhuu tällä palvelimella."
+        },
+        "personalization": {
+            "name": "Botin profiili",
+            "title": "Botin profiili",
+            "lead": "Muuta Devin avataria ja banneria vain tällä palvelimella. Muilla palvelimilla oletusulkoasu säilyy."
         }
     },
     "channels": {
@@ -294,6 +299,10 @@
             "ManageStickyRoles": {
                 "desc": "Määritä, mitkä roolit Devi tallentaa jäsenen poistuessa ja palauttaa hänen liittyessään takaisin.",
                 "label": "Pysyvien roolien hallinta"
+            },
+            "ManageBotPersonalization": {
+                "desc": "Muuta Devin avataria ja banneria palvelimella hallintapaneelin tai komennon /personalization kautta.",
+                "label": "Hallitse botin mukautusta"
             }
         }
     },
@@ -350,7 +359,20 @@
         "invalid_role": "Tätä roolia ei voi käyttää.",
         "role_required": "Valitse rooli tälle rangaistukselle.",
         "cant_send": "Devi ei voi lähettää viestejä tälle kanavalle. Anna sille oikeudet Näytä kanava ja Lähetä viestejä.",
-        "invalid_locale": "Tämä kieli ei ole käytettävissä."
+        "invalid_locale": "Tämä kieli ei ole käytettävissä.",
+        "too_large": "Tiedosto on liian suuri (enintään {max_mb} Mt).",
+        "rate_limited_user": "Hitaammin: odota {seconds} s ennen seuraavaa muutosta.",
+        "rate_limited_guild": "Tämä palvelin on käyttänyt kaikki {limit} sallittua muutosta {window} minuutin aikana. Yritä uudelleen {minutes} minuutin kuluttua.",
+        "discord_rate_limited": "Discord rajoittaa profiilimuutoksia juuri nyt. Yritä myöhemmin uudelleen.",
+        "busy": "Toista muutosta otetaan juuri käyttöön. Yritä hetken kuluttua uudelleen.",
+        "bot_forbidden": "Discord hylkäsi muutoksen: Devillä ei ole tarvittavaa oikeutta tällä palvelimella.",
+        "discord_error": "Discord-virhe: {error}",
+        "not_image": "Tämä tiedosto ei ole kuva.",
+        "bad_format": "Muotoa ei tueta. Käytä PNG-, JPEG-, WEBP- tai GIF-kuvaa.",
+        "bad_animation": "Animoidut kuvat tuetaan vain GIF-muodossa.",
+        "too_big_dimensions": "Kuva on liian suuri (enintään {max_side}×{max_side} px).",
+        "too_many_frames": "Liian monta ruutua (enintään {max_frames}).",
+        "corrupted": "Tiedosto on vioittunut tai keskeneräinen."
     },
     "thanks": {
         "kicker": "Devi on nyt palvelimellasi",
@@ -359,5 +381,29 @@
         "open_panel": "Avaa hallintapaneeli",
         "help": "Tarvitsetko apua?",
         "support": "Liity tukipalvelimelle"
+    },
+    "personalization": {
+        "limits": "PNG, JPEG, WEBP tai GIF, enintään {max_mb} Mt. Animoidut kuvat vain GIF-muodossa.",
+        "rate": "Muutoksia saa tehdä {limit} per {window} min palvelinta kohden. Jäljellä: {left}.",
+        "logged": "Jokainen muutos kirjataan tämän palvelimen lokikanavalle ja Devin tukipalvelimelle kuvan kopion kanssa.",
+        "default_image": "Oletus",
+        "file_label": "Kuvatiedosto",
+        "no_file": "Ei valittua tiedostoa",
+        "upload": "Lähetä",
+        "reset": "Palauta",
+        "reset_all": "Palauta avatar ja banneri",
+        "reset_done": "Oletusulkoasu palautettu",
+        "avatar": {
+            "title": "Avatar",
+            "alt": "Devin avatar tällä palvelimella",
+            "hint": "Neliönmuotoiset kuvat toimivat parhaiten.",
+            "saved": "Avatar päivitetty"
+        },
+        "banner": {
+            "title": "Banneri",
+            "alt": "Devin banneri tällä palvelimella",
+            "hint": "Leveät kuvat toimivat parhaiten.",
+            "saved": "Banneri päivitetty"
+        }
     }
 }

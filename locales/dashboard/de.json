@@ -111,6 +111,11 @@
             "name": "Sprache",
             "title": "Serversprache",
             "lead": "Die Sprache, in der Devi auf diesem Server spricht."
+        },
+        "personalization": {
+            "name": "Bot-Profil",
+            "title": "Bot-Profil",
+            "lead": "Ändere Avatar und Banner von Devi nur auf diesem Server. Auf anderen Servern bleibt das Standardaussehen."
         }
     },
     "channels": {
@@ -294,6 +299,10 @@
             "ManageStickyRoles": {
                 "desc": "Legt fest, welche Rollen Devi beim Verlassen eines Mitglieds speichert und bei dessen Rückkehr wiederherstellt.",
                 "label": "Persistente Rollen verwalten"
+            },
+            "ManageBotPersonalization": {
+                "desc": "Avatar und Banner von Devi auf dem Server über das Dashboard oder /personalization ändern.",
+                "label": "Bot-Personalisierung verwalten"
             }
         }
     },
@@ -350,7 +359,20 @@
         "invalid_role": "Diese Rolle kann nicht verwendet werden.",
         "role_required": "Wähle eine Rolle für diese Strafe.",
         "cant_send": "Devi kann in diesem Kanal keine Nachrichten senden. Gib ihm die Berechtigungen „Kanal ansehen“ und „Nachrichten senden“.",
-        "invalid_locale": "Diese Sprache ist nicht verfügbar."
+        "invalid_locale": "Diese Sprache ist nicht verfügbar.",
+        "too_large": "Die Datei ist zu groß (maximal {max_mb} MB).",
+        "rate_limited_user": "Nicht so schnell: Warte {seconds} s bis zur nächsten Änderung.",
+        "rate_limited_guild": "Dieser Server hat das Limit von {limit} Änderungen pro {window} Min. erreicht. Versuche es in {minutes} Min. erneut.",
+        "discord_rate_limited": "Discord begrenzt Profiländerungen gerade. Versuche es etwas später erneut.",
+        "busy": "Gerade wird eine andere Änderung angewendet. Versuche es gleich noch einmal.",
+        "bot_forbidden": "Discord hat die Änderung abgelehnt: Devi fehlt auf diesem Server die nötige Berechtigung.",
+        "discord_error": "Discord-Fehler: {error}",
+        "not_image": "Diese Datei ist kein Bild.",
+        "bad_format": "Nicht unterstütztes Format. Nutze PNG, JPEG, WEBP oder GIF.",
+        "bad_animation": "Animierte Bilder werden nur als GIF unterstützt.",
+        "too_big_dimensions": "Das Bild ist zu groß (maximal {max_side}×{max_side} px).",
+        "too_many_frames": "Zu viele Frames (maximal {max_frames}).",
+        "corrupted": "Die Datei ist beschädigt oder unvollständig."
     },
     "thanks": {
         "kicker": "Devi ist jetzt auf deinem Server",
@@ -359,5 +381,29 @@
         "open_panel": "Dashboard öffnen",
         "help": "Brauchst du Hilfe?",
         "support": "Besuche unseren Support-Server"
+    },
+    "personalization": {
+        "limits": "PNG, JPEG, WEBP oder GIF, bis {max_mb} MB. Animierte Bilder nur als GIF.",
+        "rate": "Änderungen sind auf {limit} pro {window} Min. und Server begrenzt. Noch übrig: {left}.",
+        "logged": "Jede Änderung wird zusammen mit einer Kopie des Bildes im Log-Kanal dieses Servers und auf Devis Support-Server protokolliert.",
+        "default_image": "Standard",
+        "file_label": "Bilddatei",
+        "no_file": "Keine Datei gewählt",
+        "upload": "Hochladen",
+        "reset": "Zurücksetzen",
+        "reset_all": "Avatar und Banner zurücksetzen",
+        "reset_done": "Auf das Standardaussehen zurückgesetzt",
+        "avatar": {
+            "title": "Avatar",
+            "alt": "Devis Avatar auf diesem Server",
+            "hint": "Quadratische Bilder funktionieren am besten.",
+            "saved": "Avatar aktualisiert"
+        },
+        "banner": {
+            "title": "Banner",
+            "alt": "Devis Banner auf diesem Server",
+            "hint": "Breite Bilder funktionieren am besten.",
+            "saved": "Banner aktualisiert"
+        }
     }
 }

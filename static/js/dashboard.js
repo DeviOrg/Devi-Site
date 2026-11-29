@@ -159,11 +159,12 @@
     /* ---------- talking to the site's API ---------- */
 
     class ApiError extends Error {
-        constructor(status, code, detail) {
+        constructor(status, code, detail, params) {
             super(code);
             this.status = status;
             this.code = code;
             this.detail = detail || null;
+            this.params = params || null; // numbers for the message, e.g. { retry_after: 12 }
         }
     }
 
@@ -171,7 +172,9 @@
         const headers = { Accept: "application/json", "X-CSRF-Token": csrfToken };
         const options = { method: method, headers: headers, credentials: "same-origin" };
 
-        if (body !== undefined) {
+        if (body instanceof FormData) {
+            options.body = body; // the browser adds the multipart boundary itself
+        } else if (body !== undefined) {
             headers["Content-Type"] = "application/json";
             options.body = JSON.stringify(body);
         }
@@ -196,7 +199,7 @@
         }
 
         if (!response.ok) {
-            throw new ApiError(response.status, (payload && payload.error) || "server", payload && payload.detail);
+            throw new ApiError(response.status, (payload && payload.error) || "server", payload && payload.detail, payload && payload.params);
         }
 
         return payload;
@@ -211,6 +214,8 @@
         triggers_unavailable: "server",
         honeypot_unavailable: "server",
         sticky_roles_unavailable: "server",
+        personalization_unavailable: "server",
+        invalid_field: "invalid_request",
         invalid_body: "invalid_request",
         invalid_punishment: "invalid_request",
         invalid_json: "invalid_request",
@@ -235,7 +240,7 @@
 
     function errorMessage(error) {
         const code = ERROR_ALIASES[error.code] || error.code;
-        const params = { detail: error.detail || "" };
+        const params = Object.assign({ detail: error.detail || "" }, error.params || {});
 
         if (LIMIT_OF[code] && state.data) {
             params.max = state.data.limits[LIMIT_OF[code]];
@@ -272,8 +277,8 @@
 
     /* ---------- state ---------- */
 
-    const ORDER = ["permissions", "birthdays", "logs", "voice", "honeypot", "sticky_roles", "triggers", "language"];
-    const ICONS = { permissions: "🗂️", birthdays: "🥳", logs: "📝", voice: "⌛", honeypot: "🍯", sticky_roles: "🎭", triggers: "💬", language: "🌍" };
+    const ORDER = ["permissions", "birthdays", "logs", "voice", "honeypot", "sticky_roles", "personalization", "triggers", "language"];
+    const ICONS = { permissions: "🗂️", birthdays: "🥳", logs: "📝", voice: "⌛", honeypot: "🍯", sticky_roles: "🎭", personalization: "🎨", triggers: "💬", language: "🌍" };
     const KIND_PREFIX = { text: "# ", forum: "# ", voice: "🔊 ", stage: "🎙️ " };
 
     const state = {
@@ -287,6 +292,7 @@
         voice: null,
         honeypot: null,
         sticky_roles: null,
+        personalization: null,
         language: null,
         perms: null,
         triggers: null
@@ -368,6 +374,7 @@
             role_ids: (current.sticky_roles.role_ids || []).slice(),
             addRole: ""
         } : null;
+        state.personalization = current.personalization ? { files: { avatar: null, banner: null } } : null;
         state.language = current.language ? { value: current.language.locale } : null;
         state.perms = current.permissions ? buildPerms(current.permissions, null) : null;
         state.triggers = { query: "", creating: null, editing: null, removing: {} };
@@ -1307,6 +1314,156 @@
             fail(error);
         } finally {
             state.busy.sticky_roles = false;
+            render();
+        }
+    }
+
+    /* ---------- panel: bot profile (avatar, banner) ---------- */
+
+    function formatSize(bytes) {
+        return bytes >= 1048576 ? (bytes / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(bytes / 1024)) + " KB";
+    }
+
+    function personalizationPanel() {
+        const saved = settings("personalization");
+        const form = state.personalization;
+        const busy = !!state.busy.personalization;
+        const limits = saved.limits || {};
+        const rate = saved.rate_limit || {};
+        const maxBytes = Number(limits.max_file_bytes) || 10 * 1048576;
+        const maxMb = Math.floor(maxBytes / 1048576);
+        const syncers = [];
+
+        function block(name) {
+            const url = saved[name + "_url"];
+            const preview = url
+                ? h("img", { class: "persona__img persona__img--" + name, src: url, alt: t("personalization." + name + ".alt") })
+                : h("div", { class: "persona__img persona__img--empty persona__img--" + name }, t("personalization.default_image"));
+
+            const picked = h("span", { class: "field__hint persona__picked" });
+            const input = h("input", {
+                class: "persona__file",
+                type: "file",
+                id: "field-persona-" + name,
+                accept: "image/png,image/jpeg,image/webp,image/gif",
+                disabled: busy,
+                onchange: function (event) {
+                    const file = event.target.files[0] || null;
+
+                    if (file && file.size > maxBytes) {
+                        toast("error", t("errors.too_large", { max_mb: maxMb }));
+                        event.target.value = "";
+                        form.files[name] = null;
+                    } else {
+                        form.files[name] = file;
+                    }
+                    sync();
+                }
+            });
+            const upload = button(busy ? t("common.saving") : t("personalization.upload"), "btn--solid btn--sm", function () {
+                uploadProfileImage(name);
+            });
+            const reset = button(t("personalization.reset"), "btn--line btn--sm", function () {
+                resetProfileImage(name);
+            });
+
+            syncers.push(function () {
+                const file = form.files[name];
+
+                picked.textContent = file ? file.name + " · " + formatSize(file.size) : t("personalization.no_file");
+                upload.disabled = !file || busy;
+                reset.disabled = !url || busy;
+            });
+
+            return h(
+                "div",
+                { class: "persona" },
+                h("h3", { class: "persona__title" }, t("personalization." + name + ".title")),
+                preview,
+                field({
+                    id: "field-persona-" + name,
+                    label: t("personalization.file_label"),
+                    control: input,
+                    hint: t("personalization." + name + ".hint"),
+                    extra: picked
+                }),
+                h("div", { class: "persona__actions" }, upload, reset)
+            );
+        }
+
+        const left = Math.max(0, (Number(rate.guild_limit) || 0) - (Number(rate.guild_used) || 0));
+        const notes = [
+            h("div", { class: "note", role: "note" }, t("personalization.limits", { max_mb: maxMb })),
+            h("div", { class: "note", role: "note" }, t("personalization.rate", {
+                limit: Number(rate.guild_limit) || 0,
+                window: Math.round((Number(rate.guild_window) || 0) / 60),
+                left: left
+            })),
+            h("div", { class: "note", role: "note" }, t("personalization.logged"))
+        ];
+
+        const resetAll = button(t("personalization.reset_all"), "btn--line", function () {
+            resetProfileImage("all");
+        });
+        syncers.push(function () {
+            resetAll.disabled = busy || !(saved.avatar_custom || saved.banner_custom);
+        });
+
+        function sync() {
+            syncers.forEach(function (fn) {
+                fn();
+            });
+        }
+
+        const view = frame("personalization", {
+            body: [notes, h("div", { class: "persona-grid" }, block("avatar"), block("banner"))],
+            foot: [resetAll]
+        });
+
+        sync();
+        return view;
+    }
+
+    async function uploadProfileImage(name) {
+        const file = state.personalization.files[name];
+
+        if (!file || state.busy.personalization) {
+            return;
+        }
+
+        state.busy.personalization = true;
+        render();
+
+        try {
+            const body = new FormData();
+            body.append("image", file, file.name);
+
+            state.data.settings.personalization = await api("PUT", "/personalization/" + name, body);
+            state.personalization.files[name] = null;
+            toast("ok", t("personalization." + name + ".saved"));
+        } catch (error) {
+            fail(error);
+        } finally {
+            state.busy.personalization = false;
+            render();
+        }
+    }
+
+    async function resetProfileImage(target) {
+        if (state.busy.personalization) {
+            return;
+        }
+
+        state.busy.personalization = true;
+        render();
+
+        try {
+            state.data.settings.personalization = await api("POST", "/personalization-reset", { target: target });
+            toast("ok", t("personalization.reset_done"));
+        } catch (error) {
+            fail(error);
+        } finally {
+            state.busy.personalization = false;
             render();
         }
     }
@@ -2266,7 +2423,7 @@
         voice: voicePanel,
         honeypot: honeypotPanel,
         sticky_roles: stickyRolesPanel,
-
+        personalization: personalizationPanel,
         triggers: triggersPanel,
         language: languagePanel
     };

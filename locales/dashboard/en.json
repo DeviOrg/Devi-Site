@@ -111,6 +111,11 @@
             "name": "Language",
             "title": "Server language",
             "lead": "The language Devi uses when it talks on this server."
+        },
+        "personalization": {
+            "name": "Bot profile",
+            "title": "Bot profile",
+            "lead": "Change Devi's avatar and banner on this server only. Other servers keep the default look."
         }
     },
     "channels": {
@@ -283,7 +288,7 @@
                 "desc": "Blocks the music commands.",
                 "label": "Music Blacklist"
             },
-            "ManageAi": {
+            "ManageLogs": {
                 "desc": "Configure the log channel.",
                 "label": "Manage Logs"
             },
@@ -294,6 +299,10 @@
             "ManageStickyRoles": {
                 "desc": "Configure which roles Devi remembers when a member leaves and restores when they rejoin.",
                 "label": "Manage Sticky Roles"
+            },
+            "ManageBotPersonalization": {
+                "desc": "Change Devi's avatar and banner on the server through the dashboard or /personalization.",
+                "label": "Manage Bot Personalization"
             }
         }
     },
@@ -350,7 +359,20 @@
         "invalid_role": "This role can't be used.",
         "role_required": "Choose a role for this punishment.",
         "cant_send": "Devi can't write in this channel. Give it the View Channel and Send Messages permissions.",
-        "invalid_locale": "This language isn't available."
+        "invalid_locale": "This language isn't available.",
+        "too_large": "The file is too large ({max_mb} MB at most).",
+        "rate_limited_user": "Slow down: wait {seconds} s before the next change.",
+        "rate_limited_guild": "This server has used all {limit} changes allowed per {window} min. Try again in {minutes} min.",
+        "discord_rate_limited": "Discord is limiting profile changes right now. Try again a bit later.",
+        "busy": "Another change is being applied right now. Try again in a moment.",
+        "bot_forbidden": "Discord refused the change: Devi lacks the required permission on this server.",
+        "discord_error": "Discord error: {error}",
+        "not_image": "This file is not an image.",
+        "bad_format": "Unsupported format. Use PNG, JPEG, WEBP or GIF.",
+        "bad_animation": "Animated pictures are supported only as GIF.",
+        "too_big_dimensions": "The picture is too big ({max_side}×{max_side} px at most).",
+        "too_many_frames": "Too many frames ({max_frames} at most).",
+        "corrupted": "The file is corrupted or incomplete."
     },
     "thanks": {
         "kicker": "Devi is now on your server",
@@ -359,5 +381,29 @@
         "open_panel": "Open dashboard",
         "help": "Need a hand?",
         "support": "Join our support server"
+    },
+    "personalization": {
+        "limits": "PNG, JPEG, WEBP or GIF, up to {max_mb} MB. Animated pictures must be GIF.",
+        "rate": "Changes are limited to {limit} per {window} min per server. Left now: {left}.",
+        "logged": "Every change is logged to this server's log channel and to Devi's support server, together with a copy of the picture.",
+        "default_image": "Default",
+        "file_label": "Image file",
+        "no_file": "No file chosen",
+        "upload": "Upload",
+        "reset": "Reset",
+        "reset_all": "Reset avatar and banner",
+        "reset_done": "Reset to the default look",
+        "avatar": {
+            "title": "Avatar",
+            "alt": "Devi's avatar on this server",
+            "hint": "Square pictures work best.",
+            "saved": "Avatar updated"
+        },
+        "banner": {
+            "title": "Banner",
+            "alt": "Devi's banner on this server",
+            "hint": "Wide pictures work best.",
+            "saved": "Banner updated"
+        }
     }
 }

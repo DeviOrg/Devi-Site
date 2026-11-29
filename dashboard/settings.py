@@ -75,7 +75,7 @@ def load_settings() -> Settings:
         bot_api_url=(env("BOT_API_URL") or "http://127.0.0.1:8765").strip().rstrip("/"),
         bot_api_token=(env("BOT_API_TOKEN") or "").strip(),
         session_db=Path(env("DEVI_SESSION_DB") or INSTANCE_DIR / "sessions.sqlite3"),
-        session_days=_days(env("DEVI_SESSION_DAYS"), 7),
+        session_days=_days(env("DEVI_SESSION_DAYS"), 3),
         discord_api=(env("DISCORD_API_BASE") or "https://discord.com/api/v10").rstrip("/"),
         discord_authorize=env("DISCORD_AUTHORIZE_URL") or "https://discord.com/oauth2/authorize",
     )

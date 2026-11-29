@@ -45,7 +45,7 @@
     },
     "features": {
         "title": "What Devi does",
-        "subtitle": "Sixteen groups of commands that cover most of what people usually install three separate bots for.",
+        "subtitle": "Seventeen groups of commands that cover most of what people usually install three separate bots for.",
         "moderation": {
             "title": "Moderation and logs",
             "text": "Warnings with a full history and an \"old case\" flag, message clean-up, slow mode, roles that expire on their own, and one channel where everything gets written down."
@@ -81,6 +81,18 @@
         "security": {
             "title": "Security",
             "text": "Protection against bots that send messages using honeypot channels"
+        },
+        "triggers": {
+            "title": "Auto responses",
+            "text": "Teach Devi to answer on his own: when a message matches your pattern, he replies with one of your replies at random. Set them up with /trigger or in the dashboard."
+        },
+        "media": {
+            "title": "Quotes, captions and GIFs",
+            "text": "From a message's Apps menu, turn it into a quote picture, add a caption to an image or video, or convert media into a GIF — no extra apps needed."
+        },
+        "personalization": {
+            "title": "Your own look",
+            "text": "Give Devi his own avatar and banner on your server only — with /personalization or in the dashboard. Other servers keep the default look."
         }
     },
     "commands": {
@@ -109,6 +121,7 @@
         "permissions": "Permissions",
         "security": "Security",
         "sticky_roles": "Sticky roles",
+        "personalization": "Bot profile",
         "user": "Other (requires adding to \"My Apps\")"
     },
     "cmd": {
@@ -192,7 +205,10 @@
         "sticky_roles_enable": "Turns sticky roles on or off for this server",
         "sticky_roles_add": "Adds a role to the list of roles to keep",
         "sticky_roles_remove": "Removes a role from the list of roles to keep",
-        "sticky_roles_list": "Shows the sticky roles settings and kept roles"
+        "sticky_roles_list": "Shows the sticky roles settings and kept roles",
+        "personalization_avatar": "Sets the bot's avatar on this server only",
+        "personalization_banner": "Sets the bot's banner on this server only",
+        "personalization_reset": "Resets the bot's avatar and/or banner on this server"
     },
     "cta": {
         "title": "Add Devi and set it up in a couple of minutes",

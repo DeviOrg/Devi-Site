@@ -38,7 +38,7 @@ import i18n
 from data import LINKS
 
 from . import oauth
-from .bot_api import BotApiError
+from .bot_api import UPLOAD_TIMEOUT, BotApiError
 from .sessions import Session
 
 log = logging.getLogger("devi.dashboard")
@@ -50,7 +50,10 @@ SNOWFLAKE = re.compile(r"^\d{15,20}$")
 SAFE_METHODS = {"GET", "HEAD", "OPTIONS"}
 API_PREFIX = "/api/dashboard/"
 MAX_API_BODY = 64 * 1024
-SECTION_COUNT = 8  # permissions, birthdays, logs, voice, honeypot, sticky roles, triggers, language
+MAX_UPLOAD = 10 * 1024 * 1024  # the bot's own limit for an avatar / banner
+UPLOAD_ROUTE = re.compile(r"^/api/dashboard/\d+/personalization/(avatar|banner)$")
+PERSONALIZATION_FIELDS = {"avatar", "banner"}
+SECTION_COUNT = 9  # permissions, birthdays, logs, voice, honeypot, sticky roles, personalization, triggers, language
 
 ADMINISTRATOR = 0x8
 MANAGE_GUILD = 0x20
@@ -183,9 +186,18 @@ def _guard_api():
     if sess is None:
         return jsonify(error="unauthenticated"), 401
     if request.method not in SAFE_METHODS:
-        if request.content_length and request.content_length > MAX_API_BODY:
+        upload = request.method == "PUT" and UPLOAD_ROUTE.match(request.path) is not None
+        limit = MAX_UPLOAD + MAX_API_BODY if upload else MAX_API_BODY  # the rest of a form is small
+
+        if request.content_length and request.content_length > limit:
+            if upload:
+                return jsonify(error="too_large", params={"max_mb": MAX_UPLOAD // (1024 * 1024)}), 413
             return jsonify(error="payload_too_large"), 413
-        if not request.is_json:
+        if upload:
+            if request.mimetype != "multipart/form-data":
+                return jsonify(error="invalid_request"), 400
+            request.max_content_length = limit  # the app-wide limit is for JSON
+        elif not request.is_json:
             return jsonify(error="invalid_request"), 400
         sent = request.headers.get("X-CSRF-Token", "")
         if not hmac.compare_digest(sent.encode("utf-8"), sess.csrf.encode("utf-8")):
@@ -424,7 +436,16 @@ def guild_page(guild_id: str):
 
 # ------------------------------------------------------------------- API
 
-def _forward(guild_id: str, method: str, suffix: str = "", *, body: bool = False, params: dict[str, Any] | None = None):
+def _forward(
+    guild_id: str,
+    method: str,
+    suffix: str = "",
+    *,
+    body: bool = False,
+    params: dict[str, Any] | None = None,
+    files: dict[str, Any] | None = None,
+    timeout: tuple[float, float] | None = None,
+):
     if not SNOWFLAKE.match(guild_id):
         return jsonify(error="guild_not_found"), 404
     try:
@@ -434,11 +455,15 @@ def _forward(guild_id: str, method: str, suffix: str = "", *, body: bool = False
             user_id=current_session().user["id"],
             json=request.get_json(silent=True) if body else None,
             params=params,
+            files=files,
+            **({"timeout": timeout} if timeout else {}),
         )
     except BotApiError as error:
         answer: dict[str, Any] = {"error": error.code}
         if error.detail:
             answer["detail"] = error.detail
+        if error.params:
+            answer["params"] = error.params
         return jsonify(answer), error.status
     return jsonify(payload)
 
@@ -471,6 +496,33 @@ def api_honeypot(guild_id: str):
 def api_sticky_roles(guild_id: str):
     return _forward(guild_id, "PUT", "/sticky-roles", body=True)
 
+
+
+@bp.put(API_PREFIX + "<guild_id>/personalization/<field>")
+def api_personalization(guild_id: str, field: str):
+    if field not in PERSONALIZATION_FIELDS:
+        return jsonify(error="invalid_field"), 404
+
+    upload = request.files.get("image")
+    if upload is None:
+        return jsonify(error="invalid_request"), 400
+
+    data = upload.stream.read(MAX_UPLOAD + 1)
+    if len(data) > MAX_UPLOAD:
+        return jsonify(error="too_large", params={"max_mb": MAX_UPLOAD // (1024 * 1024)}), 413
+
+    return _forward(
+        guild_id,
+        "PUT",
+        f"/personalization/{field}",
+        files={"image": (upload.filename or "image", data, upload.mimetype or "application/octet-stream")},
+        timeout=UPLOAD_TIMEOUT,
+    )
+
+
+@bp.post(API_PREFIX + "<guild_id>/personalization-reset")
+def api_personalization_reset(guild_id: str):
+    return _forward(guild_id, "POST", "/personalization-reset", body=True, timeout=UPLOAD_TIMEOUT)
 
 
 @bp.put(API_PREFIX + "<guild_id>/language")

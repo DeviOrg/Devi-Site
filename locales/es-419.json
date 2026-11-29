@@ -45,7 +45,7 @@
     },
     "features": {
         "title": "Qué sabe hacer Devi",
-        "subtitle": "Dieciséis secciones de comandos que cubren casi todo para lo que normalmente se instalan tres bots distintos.",
+        "subtitle": "Diecisiete secciones de comandos que cubren casi todo para lo que normalmente se instalan tres bots distintos.",
         "moderation": {
             "title": "Moderación y registros",
             "text": "Advertencias con historial y marca de «caso antiguo», limpieza de mensajes, modo lento, roles temporales y un canal aparte donde queda registrado todo lo que ocurre."
@@ -81,6 +81,18 @@
         "security": {
             "title": "Seguridad",
             "text": "Protección contra bots que envían mensajes mediante canales trampa"
+        },
+        "triggers": {
+            "title": "Respuestas automáticas",
+            "text": "Enseña a Devi a responder solo: cuando un mensaje coincide con tu patrón, responde con una de tus respuestas al azar. Se configura con /trigger o en el panel web."
+        },
+        "media": {
+            "title": "Citas, subtítulos y GIF",
+            "text": "Desde el menú Aplicaciones de un mensaje conviértelo en una imagen de cita, añade un subtítulo a una imagen o video o convierte medios en GIF, sin apps adicionales."
+        },
+        "personalization": {
+            "title": "Aspecto propio",
+            "text": "Dale a Devi su propio avatar y banner solo en tu servidor, con /personalization o desde el panel. En los demás servidores se mantiene el aspecto predeterminado."
         }
     },
     "commands": {
@@ -109,6 +121,7 @@
         "permissions": "Permisos",
         "security": "Seguridad",
         "sticky_roles": "Roles persistentes",
+        "personalization": "Perfil del bot",
         "user": "Otro (requiere agregarse a \"Mis aplicaciones\")"
     },
     "cmd": {
@@ -192,7 +205,10 @@
         "sticky_roles_enable": "Activa o desactiva los roles persistentes en este servidor",
         "sticky_roles_add": "Agrega un rol a la lista de roles que se conservan",
         "sticky_roles_remove": "Quita un rol de la lista de roles que se conservan",
-        "sticky_roles_list": "Muestra la configuración y la lista de roles conservados"
+        "sticky_roles_list": "Muestra la configuración y la lista de roles conservados",
+        "personalization_avatar": "Establece el avatar del bot solo en este servidor",
+        "personalization_banner": "Establece el banner del bot solo en este servidor",
+        "personalization_reset": "Restablece el avatar y/o el banner del bot en este servidor"
     },
     "cta": {
         "title": "Agrega a Devi y configúralo en un par de minutos",
