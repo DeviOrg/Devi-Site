@@ -53,7 +53,7 @@ MAX_API_BODY = 64 * 1024
 MAX_UPLOAD = 10 * 1024 * 1024  # the bot's own limit for an avatar / banner
 UPLOAD_ROUTE = re.compile(r"^/api/dashboard/\d+/personalization/(avatar|banner)$")
 PERSONALIZATION_FIELDS = {"avatar", "banner"}
-SECTION_COUNT = 9  # permissions, birthdays, logs, voice, honeypot, sticky roles, personalization, triggers, language
+SECTION_COUNT = 10  # permissions, birthdays, logs, voice, honeypot, sticky roles, levels, personalization, triggers, language
 
 ADMINISTRATOR = 0x8
 MANAGE_GUILD = 0x20
@@ -495,6 +495,48 @@ def api_honeypot(guild_id: str):
 @bp.put(API_PREFIX + "<guild_id>/sticky-roles")
 def api_sticky_roles(guild_id: str):
     return _forward(guild_id, "PUT", "/sticky-roles", body=True)
+
+
+@bp.put(API_PREFIX + "<guild_id>/levels")
+def api_levels(guild_id: str):
+    return _forward(guild_id, "PUT", "/levels", body=True)
+
+
+@bp.post(API_PREFIX + "<guild_id>/levels/formula")
+def api_levels_formula(guild_id: str):
+    return _forward(guild_id, "POST", "/levels/formula", body=True)
+
+
+@bp.put(API_PREFIX + "<guild_id>/levels/rewards")
+def api_level_reward(guild_id: str):
+    return _forward(guild_id, "PUT", "/levels/rewards", body=True)
+
+
+@bp.post(API_PREFIX + "<guild_id>/levels/rewards/delete")
+def api_level_reward_delete(guild_id: str):
+    return _forward(guild_id, "POST", "/levels/rewards/delete", body=True)
+
+
+@bp.get(API_PREFIX + "<guild_id>/levels/leaderboard")
+def api_levels_leaderboard(guild_id: str):
+    sort = request.args.get("sort", "level")
+    page = request.args.get("page", "1")
+    if sort not in ("level", "voice") or not page.isdigit() or len(page) > 6:
+        return jsonify(error="invalid_request"), 400
+    return _forward(guild_id, "GET", "/levels/leaderboard", params={"sort": sort, "page": page})
+
+
+@bp.get(API_PREFIX + "<guild_id>/levels/member")
+def api_level_member(guild_id: str):
+    user_id = request.args.get("user_id", "")
+    if not SNOWFLAKE.match(user_id):
+        return jsonify(error="invalid_request"), 400
+    return _forward(guild_id, "GET", "/levels/member", params={"user_id": user_id})
+
+
+@bp.post(API_PREFIX + "<guild_id>/levels/member")
+def api_level_member_set(guild_id: str):
+    return _forward(guild_id, "POST", "/levels/member", body=True)
 
 
 

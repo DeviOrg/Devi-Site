@@ -120,16 +120,17 @@ After signing in with Discord, the **Servers** page lists the servers where Devi
 allowed to change something. Servers you manage but where Devi is missing get an *Add Devi* button.
 Each server has these sections:
 
-| Section         | What you can set                                                                                                | Who can open it                                                        |
-|-----------------|-----------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------|
-| Permissions     | Which roles and members get which of Devi's permissions (the same as `/permissions manage`)                     | Administrator or Devi's `Admin` permission                             |
-| Birthdays       | The channel birthdays are announced in                                                                          | Administrator or Devi's `Admin` permission                             |
-| Logs            | The channel Devi writes its logs to                                                                             | Administrator or Devi's `ManageLogs` permission                        |
-| Temporary voice | Lobby channel, category and name template of temporary voice channels                                           | Administrator or Devi's `Admin` permission                             |
-| Honeypot        | The honeypot channel and the punishment for writing in it: timeout, ban / kick, or a role, each with a duration | Administrator or Devi's `ManageHoneypots` permission                   |
-| Bot profile     | Devi's avatar and banner on this server only (PNG, JPEG, WEBP or GIF up to 10 MB), with a reset button          | Administrator, Devi's `Admin` or `ManageBotPersonalization` permission |
-| Triggers        | Automatic replies                                                                                               | Administrator or Devi's `ManageTriggers` permission                    |
-| Language        | The language Devi uses on the server (not the language of this website)                                         | Administrator or Devi's `Admin` permission                             |
+| Section         | What you can set                                                                                                                                                                          | Who can open it                                                        |
+|-----------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------|
+| Permissions     | Which roles and members get which of Devi's permissions (the same as `/permissions manage`)                                                                                               | Administrator or Devi's `Admin` permission                             |
+| Birthdays       | The channel birthdays are announced in                                                                                                                                                    | Administrator or Devi's `Admin` permission                             |
+| Logs            | The channel Devi writes its logs to                                                                                                                                                       | Administrator or Devi's `ManageLogs` permission                        |
+| Temporary voice | Lobby channel, category and name template of temporary voice channels                                                                                                                     | Administrator or Devi's `Admin` permission                             |
+| Honeypot        | The honeypot channel and the punishment for writing in it: timeout, ban / kick, or a role, each with a duration                                                                           | Administrator or Devi's `ManageHoneypots` permission                   |
+| Levels          | The whole level system: switches, XP amounts, formula (with a live preview), blacklists, role rewards for a level or for voice time, the ranking and manual level / XP changes of members | Administrator, Devi's `Admin` or `ManageLevelSystem` permission        |
+| Bot profile     | Devi's avatar and banner on this server only (PNG, JPEG, WEBP or GIF up to 10 MB), with a reset button                                                                                    | Administrator, Devi's `Admin` or `ManageBotPersonalization` permission |
+| Triggers        | Automatic replies                                                                                                                                                                         | Administrator or Devi's `ManageTriggers` permission                    |
+| Language        | The language Devi uses on the server (not the language of this website)                                                                                                                   | Administrator or Devi's `Admin` permission                             |
 
 The rules mirror the slash commands. Someone who may not run a command in Discord cannot change the same setting
 here, and sections a person may not use are not shown to them.
@@ -214,20 +215,25 @@ sqlite3 instance/sessions.sqlite3 "select user_id, datetime(expires_at, 'unixepo
 The page talks to `/api/dashboard/<guild_id>/…` of this site (session cookie, CSRF header on writes), which forwards
 to `/v1/guilds/<guild_id>/…` of the bot. The full list is in the bot's README.
 
-| Method | Path                                                 | Body                                                                             |
-|--------|------------------------------------------------------|----------------------------------------------------------------------------------|
-| GET    | `/`                                                  | Everything the page needs for one server: sections, settings, channels, roles    |
-| PUT    | `/log-channel`, `/birthday-channel`                  | `{"channel_id": "…" \| null}`                                                    |
-| PUT    | `/temp-voice`                                        | Lobby channel, category and name template                                        |
-| PUT    | `/honeypot`                                          | `{"channel_id": "…" \| null, "punishment": 0, "duration": 600, "role_id": null}` |
-| PUT    | `/personalization/avatar`, `/personalization/banner` | `multipart/form-data`, the file is in the `image` field (10 MB at most)          |
-| POST   | `/personalization-reset`                             | `{"target": "avatar" \| "banner" \| "all"}`                                      |
-| PUT    | `/language`                                          | `{"locale": "ru"}`                                                               |
-| PATCH  | `/permissions`                                       | Changes to Devi's permissions                                                    |
-| GET    | `/members?q=`                                        | Member search for the permission pickers                                         |
-| POST   | `/triggers`                                          | Create a trigger                                                                 |
-| PUT    | `/triggers`                                          | Edit a trigger                                                                   |
-| POST   | `/triggers/delete`                                   | Delete a trigger                                                                 |
+| Method    | Path                                                 | Body                                                                                             |
+|-----------|------------------------------------------------------|--------------------------------------------------------------------------------------------------|
+| GET       | `/`                                                  | Everything the page needs for one server: sections, settings, channels, roles                    |
+| PUT       | `/log-channel`, `/birthday-channel`                  | `{"channel_id": "…" \| null}`                                                                    |
+| PUT       | `/temp-voice`                                        | Lobby channel, category and name template                                                        |
+| PUT       | `/honeypot`                                          | `{"channel_id": "…" \| null, "punishment": 0, "duration": 600, "role_id": null}`                 |
+| PUT       | `/personalization/avatar`, `/personalization/banner` | `multipart/form-data`, the file is in the `image` field (10 MB at most)                          |
+| POST      | `/personalization-reset`                             | `{"target": "avatar" \| "banner" \| "all"}`                                                      |
+| PUT       | `/levels`                                            | All settings at once: switches, XP amounts, `formula`, `blacklist_roles`, `blacklist_channels`   |
+| POST      | `/levels/formula`                                    | `{"formula": "…"}`: checks a formula without saving and returns a preview (live hint)            |
+| PUT       | `/levels/rewards`, POST `/levels/rewards/delete`     | `{"kind": "level" \| "voice", "threshold": 5, "add_role_id": …, "remove_role_id": …}`            |
+| GET       | `/levels/leaderboard?sort=&page=`                    | One page of the ranking, by `level` or by `voice`                                                |
+| GET, POST | `/levels/member`                                     | `?user_id=` stats of a member / `{"user_id", "action": "level" \| "xp", "value"}` to change them |
+| PUT       | `/language`                                          | `{"locale": "ru"}`                                                                               |
+| PATCH     | `/permissions`                                       | Changes to Devi's permissions                                                                    |
+| GET       | `/members?q=`                                        | Member search for the permission and level pickers                                               |
+| POST      | `/triggers`                                          | Create a trigger                                                                                 |
+| PUT       | `/triggers`                                          | Edit a trigger                                                                                   |
+| POST      | `/triggers/delete`                                   | Delete a trigger                                                                                 |
 
 Honeypot: `channel_id: null` switches the honeypot off. `punishment` is `0` timeout (1 second to 28 days), `1` ban
 (`duration: 0` kicks instead) or `2` role (`role_id` is required, `duration: 0` keeps the role until it is removed).
