@@ -97,6 +97,42 @@ A Flask-powered website for the [Devi Discord bot](https://github.com/security-c
       <img src="assets/dashboard/languages.png" width="400">
     </td>
   </tr>
+  <tr>
+    <th>Sticky roles</th>
+    <th>Personalization</th>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="assets/dashboard/sticky_roles.png" width="400">
+    </td>
+    <td align="center">
+      <img src="assets/dashboard/personalization.png" width="400">
+    </td>
+  </tr>
+  <tr>
+    <th>Levels (1)</th>
+    <th>Levels (2)</th>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="assets/dashboard/levels-1.png" width="400">
+    </td>
+    <td align="center">
+      <img src="assets/dashboard/levels-2.png" width="400">
+    </td>
+  </tr>
+  <tr>
+    <th>Levels (3)</th>
+    <th>Levels (4)</th>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="assets/dashboard/levels-3.png" width="400">
+    </td>
+    <td align="center">
+      <img src="assets/dashboard/levels-4.png" width="400">
+    </td>
+  </tr>
 </table>
 
 ## Getting Started
