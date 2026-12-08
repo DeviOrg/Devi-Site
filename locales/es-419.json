@@ -226,7 +226,9 @@
         "levels_reward": "Define o elimina una recompensa por nivel o actividad de voz (sin roles se elimina)",
         "levels_rewards": "Muestra todas las recompensas de nivel",
         "levels_set_level": "Define el nivel de un miembro (su XP pasa al inicio de ese nivel)",
-        "levels_set_xp": "Define la XP de un miembro dentro de su nivel actual (el nivel no cambia)"
+        "levels_set_xp": "Define la XP de un miembro dentro de su nivel actual (el nivel no cambia)",
+        "levels_card_set": "Define un fondo propio de la tarjeta de nivel para este servidor",
+        "levels_card_reset": "Restaura el fondo predeterminado de la tarjeta de nivel"
     },
     "cta": {
         "title": "Agrega a Devi y configúralo en un par de minutos",

@@ -315,7 +315,15 @@
         "manual_note": "Los cambios manuales no dan recompensas ni se anuncian.",
         "member_updated": "Miembro actualizado",
         "unit_hour": "h",
-        "unit_minute": "min"
+        "unit_minute": "min",
+        "tab_card": "Fondo de la tarjeta",
+        "card_upload": "Subir",
+        "card_reset": "Restablecer",
+        "card_saved": "Fondo guardado",
+        "card_reset_done": "Fondo predeterminado restaurado",
+        "card_alt": "Fondo actual de la tarjeta de nivel",
+        "card_default": "Fondo predeterminado",
+        "card_hint": "PNG, JPEG o WEBP sin animación, hasta {max_mb} MB. Se recorta a 1000×320."
     },
     "language": {
         "label": "Idioma",
@@ -503,7 +511,20 @@
         "reward_not_found": "Esa recompensa ya no existe.",
         "xp_out_of_range": "La XP dentro de un nivel debe estar entre 0 y {max}. Este miembro está en el nivel {level}, que necesita {needed} XP.",
         "max_level": "Este miembro está en el nivel máximo: no hay XP que cambiar.",
-        "bot_target": "Los bots no ganan XP."
+        "bot_target": "Los bots no ganan XP.",
+        "card_too_large": "El archivo es demasiado grande (máx. {max_mb} MB).",
+        "card_bad_format": "Formato no compatible. Usa PNG, JPEG o WEBP.",
+        "card_bad_animation": "No se permiten imágenes animadas.",
+        "card_not_image": "Este archivo no es una imagen.",
+        "card_corrupted": "El archivo está dañado o incompleto.",
+        "card_too_big_dimensions": "La imagen es demasiado grande (máx. {max_side}×{max_side} px).",
+        "card_download_failed": "No se pudo descargar el archivo adjunto.",
+        "card_cooldown": "Espera {seconds} segundos entre cargas.",
+        "card_save_failed": "No se pudo guardar la imagen.",
+        "blocked_guild": "El desarrollador del bot deshabilitó este cambio en este servidor.",
+        "blocked_user": "El desarrollador del bot prohibió que tu cuenta haga este cambio.",
+        "card_blocked_guild": "El desarrollador del bot deshabilitó este cambio en este servidor.",
+        "card_blocked_user": "El desarrollador del bot prohibió que tu cuenta haga este cambio."
     },
     "thanks": {
         "kicker": "Devi ya está en tu servidor",

@@ -315,7 +315,15 @@
         "manual_note": "Käsin tehdyistä muutoksista ei anneta palkintoja eikä niistä ilmoiteta.",
         "member_updated": "Jäsen päivitetty",
         "unit_hour": "t",
-        "unit_minute": "min"
+        "unit_minute": "min",
+        "tab_card": "Kortin tausta",
+        "card_upload": "Lähetä",
+        "card_reset": "Palauta",
+        "card_saved": "Tausta tallennettu",
+        "card_reset_done": "Oletustausta palautettu",
+        "card_alt": "Nykyinen tasokortin tausta",
+        "card_default": "Oletustausta",
+        "card_hint": "PNG, JPEG tai WEBP ilman animaatiota, enintään {max_mb} Mt. Rajataan kokoon 1000×320."
     },
     "language": {
         "label": "Kieli",
@@ -503,7 +511,20 @@
         "reward_not_found": "Tätä palkintoa ei enää ole.",
         "xp_out_of_range": "XP:n tason sisällä on oltava 0-{max}. Tämän jäsenen taso on {level}, johon tarvitaan {needed} XP.",
         "max_level": "Tämä jäsen on enimmäistasolla: muutettavaa XP:tä ei ole.",
-        "bot_target": "Botit eivät kerää XP:tä."
+        "bot_target": "Botit eivät kerää XP:tä.",
+        "card_too_large": "Tiedosto on liian suuri (enintään {max_mb} Mt).",
+        "card_bad_format": "Muotoa ei tueta. Käytä PNG-, JPEG- tai WEBP-muotoa.",
+        "card_bad_animation": "Animoidut kuvat eivät ole sallittuja.",
+        "card_not_image": "Tämä tiedosto ei ole kuva.",
+        "card_corrupted": "Tiedosto on vioittunut tai vajaa.",
+        "card_too_big_dimensions": "Kuva on liian suuri (enintään {max_side}×{max_side} px).",
+        "card_download_failed": "Liitettä ei voitu ladata.",
+        "card_cooldown": "Odota {seconds} sekuntia latausten välillä.",
+        "card_save_failed": "Kuvaa ei voitu tallentaa.",
+        "blocked_guild": "Botin kehittäjä on estänyt tämän muuttamisen tällä palvelimella.",
+        "blocked_user": "Botin kehittäjä on estänyt tiliäsi muuttamasta tätä.",
+        "card_blocked_guild": "Botin kehittäjä on estänyt tämän muuttamisen tällä palvelimella.",
+        "card_blocked_user": "Botin kehittäjä on estänyt tiliäsi muuttamasta tätä."
     },
     "thanks": {
         "kicker": "Devi on nyt palvelimellasi",

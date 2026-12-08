@@ -315,7 +315,15 @@
         "manual_note": "Manual changes give no rewards and are not announced.",
         "member_updated": "Member updated",
         "unit_hour": "h",
-        "unit_minute": "min"
+        "unit_minute": "min",
+        "tab_card": "Card background",
+        "card_upload": "Upload",
+        "card_reset": "Reset",
+        "card_saved": "Background saved",
+        "card_reset_done": "Default background restored",
+        "card_alt": "Current level card background",
+        "card_default": "Default background",
+        "card_hint": "PNG, JPEG or WEBP without animation, up to {max_mb} MB. Cropped to 1000×320."
     },
     "language": {
         "label": "Language",
@@ -503,7 +511,20 @@
         "reward_not_found": "That reward no longer exists.",
         "xp_out_of_range": "XP inside a level must be from 0 to {max}. This member is level {level}, which needs {needed} XP.",
         "max_level": "This member is at the max level: there is no XP to change.",
-        "bot_target": "Bots do not earn XP."
+        "bot_target": "Bots do not earn XP.",
+        "card_too_large": "The file is too large (max {max_mb} MB).",
+        "card_bad_format": "Unsupported format. Use PNG, JPEG or WEBP.",
+        "card_bad_animation": "Animated images are not allowed.",
+        "card_not_image": "This file is not an image.",
+        "card_corrupted": "The file is corrupted or incomplete.",
+        "card_too_big_dimensions": "The image is too big (max {max_side}×{max_side} px).",
+        "card_download_failed": "Could not download the attachment.",
+        "card_cooldown": "Wait {seconds} seconds between uploads.",
+        "card_save_failed": "Could not save the image.",
+        "blocked_guild": "Changing this is disabled on this server by the bot developer.",
+        "blocked_user": "Your account is not allowed to change this (restricted by the bot developer).",
+        "card_blocked_guild": "Changing this is disabled on this server by the bot developer.",
+        "card_blocked_user": "Your account is not allowed to change this (restricted by the bot developer)."
     },
     "thanks": {
         "kicker": "Devi is now on your server",

@@ -226,7 +226,9 @@
         "levels_reward": "Aseta tai poista tason tai puheaktiivisuuden palkinto (ilman rooleja poistetaan)",
         "levels_rewards": "Näytä kaikki tasopalkinnot",
         "levels_set_level": "Aseta jäsenen taso (XP muuttuu kyseisen tason alkuun)",
-        "levels_set_xp": "Aseta jäsenen XP nykyisen tason sisällä (taso ei muutu)"
+        "levels_set_xp": "Aseta jäsenen XP nykyisen tason sisällä (taso ei muutu)",
+        "levels_card_set": "Aseta palvelimelle oma tasokortin tausta",
+        "levels_card_reset": "Palauta tasokortin oletustausta"
     },
     "cta": {
         "title": "Lisää Devi ja määritä se muutamassa minuutissa",

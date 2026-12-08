@@ -315,7 +315,15 @@
         "manual_note": "Für manuelle Änderungen gibt es keine Belohnungen und keine Ankündigungen.",
         "member_updated": "Mitglied aktualisiert",
         "unit_hour": "Std.",
-        "unit_minute": "Min."
+        "unit_minute": "Min.",
+        "tab_card": "Kartenhintergrund",
+        "card_upload": "Hochladen",
+        "card_reset": "Zurücksetzen",
+        "card_saved": "Hintergrund gespeichert",
+        "card_reset_done": "Standardhintergrund wiederhergestellt",
+        "card_alt": "Aktueller Levelkarten-Hintergrund",
+        "card_default": "Standardhintergrund",
+        "card_hint": "PNG, JPEG oder WEBP ohne Animation, bis {max_mb} MB. Wird auf 1000×320 zugeschnitten."
     },
     "language": {
         "label": "Sprache",
@@ -503,7 +511,20 @@
         "reward_not_found": "Diese Belohnung existiert nicht mehr.",
         "xp_out_of_range": "Die XP innerhalb eines Levels müssen zwischen 0 und {max} liegen. Dieses Mitglied hat Level {level}, dafür sind {needed} XP nötig.",
         "max_level": "Dieses Mitglied hat das Maximallevel: Es gibt keine XP zu ändern.",
-        "bot_target": "Bots sammeln keine XP."
+        "bot_target": "Bots sammeln keine XP.",
+        "card_too_large": "Die Datei ist zu groß (max. {max_mb} MB).",
+        "card_bad_format": "Nicht unterstütztes Format. Nutze PNG, JPEG oder WEBP.",
+        "card_bad_animation": "Animierte Bilder sind nicht erlaubt.",
+        "card_not_image": "Diese Datei ist kein Bild.",
+        "card_corrupted": "Die Datei ist beschädigt oder unvollständig.",
+        "card_too_big_dimensions": "Das Bild ist zu groß (max. {max_side}×{max_side} px).",
+        "card_download_failed": "Der Anhang konnte nicht heruntergeladen werden.",
+        "card_cooldown": "Warte {seconds} Sekunden zwischen Uploads.",
+        "card_save_failed": "Das Bild konnte nicht gespeichert werden.",
+        "blocked_guild": "Der Bot-Entwickler hat diese Änderung auf diesem Server gesperrt.",
+        "blocked_user": "Der Bot-Entwickler hat diese Änderung für dein Konto gesperrt.",
+        "card_blocked_guild": "Der Bot-Entwickler hat diese Änderung auf diesem Server gesperrt.",
+        "card_blocked_user": "Der Bot-Entwickler hat diese Änderung für dein Konto gesperrt."
     },
     "thanks": {
         "kicker": "Devi ist jetzt auf deinem Server",

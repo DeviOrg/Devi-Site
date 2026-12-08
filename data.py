@@ -223,6 +223,8 @@ COMMAND_GROUPS = [
             ("levels_rewards", "/levels rewards"),
             ("levels_set_level", "/levels set level"),
             ("levels_set_xp", "/levels set xp"),
+            ("levels_card_set", "/levels card set"),
+            ("levels_card_reset", "/levels card reset"),
         ],
     },
 

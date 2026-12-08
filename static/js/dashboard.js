@@ -2437,7 +2437,7 @@
 
     /* ---------- panel: levels (settings, rewards, members) ---------- */
 
-    const LEVEL_TABS = ["settings", "rewards", "members"];
+    const LEVEL_TABS = ["settings", "rewards", "members", "card"];
     const FORMULA_EXAMPLES = ["200 + 50 * N", "150", "round(100 * 1.12 ** N)", "100 + 150 * sqrt(N)"];
 
     function num(value) {
@@ -2621,7 +2621,7 @@
     function levelsPanel() {
         const saved = settings("levels");
         const lv = state.levels;
-        const part = lv.tab === "rewards" ? levelsRewardsBody() : lv.tab === "members" ? levelsMembersBody() : levelsSettingsBody();
+        const part = lv.tab === "card" ? levelsCardBody() : lv.tab === "rewards" ? levelsRewardsBody() : lv.tab === "members" ? levelsMembersBody() : levelsSettingsBody();
 
         const tabs = h(
             "div",
@@ -3580,6 +3580,87 @@
             search,
             card
         );
+    }
+
+    function levelsCardBody() {
+        const card = settings("levels").card;
+        const lv = state.levels;
+        const busy = !!state.busy.levels;
+        const picked = h("span", { class: "field__hint" });
+
+        const upload = button(busy ? t("common.saving") : t("levels.card_upload"), "btn--solid btn--sm", function () {
+            const body = new FormData();
+            body.append("image", lv.cardFile, lv.cardFile.name);
+            saveLevelCard("PUT", "/levels/card", body, "levels.card_saved");
+        });
+        const reset = button(t("levels.card_reset"), "btn--line btn--sm", function () {
+            saveLevelCard("POST", "/levels/card-reset", {}, "levels.card_reset_done");
+        });
+
+        function sync() {
+            const file = lv.cardFile;
+            picked.textContent = file ? file.name + " · " + formatSize(file.size) : t("personalization.no_file");
+            upload.disabled = !file || busy;
+            reset.disabled = !card.custom || busy;
+        }
+
+        const input = h("input", {
+            class: "persona__file",
+            type: "file",
+            id: "field-level-card",
+            accept: "image/png,image/jpeg,image/webp",
+            disabled: busy,
+            onchange: function (event) {
+                lv.cardFile = event.target.files[0] || null;
+                sync();
+            }
+        });
+        sync();
+
+        return {
+            body: h(
+                "div",
+                { class: "persona" },
+                card.preview
+                    ? h("img", { class: "persona__img persona__img--banner", src: card.preview, alt: t("levels.card_alt") })
+                    : h("div", { class: "persona__img persona__img--empty persona__img--banner" }, t("levels.card_default")),
+                field({
+                    id: "field-level-card",
+                    label: t("personalization.file_label"),
+                    control: h(
+                        "div",
+                        { class: "persona__control" },
+                        input,
+                        h("label", { class: "btn btn--line btn--sm persona__pick", for: "field-level-card" }, t("personalization.choose_file")),
+                        picked
+                    ),
+                    hint: t("levels.card_hint", { max_mb: Math.round(card.max_file_bytes / 1048576) })
+                }),
+                h("div", { class: "persona__actions" }, upload, reset)
+            )
+        };
+    }
+
+    async function saveLevelCard(method, path, body, message) {
+        if (state.busy.levels) {
+            return;
+        }
+
+        state.busy.levels = true;
+        render();
+
+        try {
+            const answer = await api(method, path, body);
+            // Only the card is replaced, so unsaved level settings stay in the form.
+            settings("levels").card = answer.card;
+            state.levels.cardFile = null;
+            toast("ok", t(message));
+        } catch (error) {
+            fail(error);
+        } finally {
+            state.busy.levels = false;
+            render();
+        }
     }
 
     function levelsMembersBody() {

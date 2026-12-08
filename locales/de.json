@@ -226,7 +226,9 @@
         "levels_reward": "Belohnung für Level oder Sprachaktivität festlegen oder löschen (ohne Rollen: löschen)",
         "levels_rewards": "Alle Level-Belohnungen anzeigen",
         "levels_set_level": "Level eines Mitglieds festlegen (die XP werden auf den Levelanfang gesetzt)",
-        "levels_set_xp": "XP eines Mitglieds im aktuellen Level festlegen (das Level bleibt gleich)"
+        "levels_set_xp": "XP eines Mitglieds im aktuellen Level festlegen (das Level bleibt gleich)",
+        "levels_card_set": "Legt einen eigenen Levelkarten-Hintergrund für diesen Server fest",
+        "levels_card_reset": "Stellt den Standardhintergrund der Levelkarte wieder her"
     },
     "cta": {
         "title": "Füge Devi hinzu und richte ihn in wenigen Minuten ein",

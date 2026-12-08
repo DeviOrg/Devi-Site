@@ -226,7 +226,9 @@
         "levels_reward": "Set or delete a reward for a level or voice activity (leave both roles empty to delete)",
         "levels_rewards": "Show all level rewards",
         "levels_set_level": "Set a member's level (their XP becomes the start of that level)",
-        "levels_set_xp": "Set a member's XP inside their current level (the level does not change)"
+        "levels_set_xp": "Set a member's XP inside their current level (the level does not change)",
+        "levels_card_set": "Set a custom level card background for this server",
+        "levels_card_reset": "Restore the default level card background"
     },
     "cta": {
         "title": "Add Devi and set it up in a couple of minutes",

@@ -51,7 +51,7 @@ SAFE_METHODS = {"GET", "HEAD", "OPTIONS"}
 API_PREFIX = "/api/dashboard/"
 MAX_API_BODY = 64 * 1024
 MAX_UPLOAD = 10 * 1024 * 1024  # the bot's own limit for an avatar / banner
-UPLOAD_ROUTE = re.compile(r"^/api/dashboard/\d+/personalization/(avatar|banner)$")
+UPLOAD_ROUTE = re.compile(r"^/api/dashboard/\d+/(personalization/(avatar|banner)|levels/card)$")
 PERSONALIZATION_FIELDS = {"avatar", "banner"}
 SECTION_COUNT = 10  # permissions, birthdays, logs, voice, honeypot, sticky roles, levels, personalization, triggers, language
 
@@ -218,7 +218,7 @@ def harden(response):
                 f"script-src 'self' 'nonce-{g.get('csp_nonce', '')}'",
                 "style-src 'self' https://fonts.googleapis.com",
                 "font-src https://fonts.gstatic.com",
-                "img-src 'self' https://cdn.discordapp.com https://media.discordapp.net",
+                "img-src 'self' data: https://cdn.discordapp.com https://media.discordapp.net",
                 "connect-src 'self'",
                 "frame-ancestors 'none'",
                 "base-uri 'none'",
@@ -538,6 +538,30 @@ def api_level_member(guild_id: str):
 def api_level_member_set(guild_id: str):
     return _forward(guild_id, "POST", "/levels/member", body=True)
 
+
+
+@bp.put(API_PREFIX + "<guild_id>/levels/card")
+def api_level_card(guild_id: str):
+    upload = request.files.get("image")
+    if upload is None:
+        return jsonify(error="invalid_request"), 400
+
+    data = upload.stream.read(MAX_UPLOAD + 1)
+    if len(data) > MAX_UPLOAD:
+        return jsonify(error="too_large", params={"max_mb": MAX_UPLOAD // (1024 * 1024)}), 413
+
+    return _forward(
+        guild_id,
+        "PUT",
+        "/levels/card",
+        files={"image": (upload.filename or "image", data, upload.mimetype or "application/octet-stream")},
+        timeout=UPLOAD_TIMEOUT,
+    )
+
+
+@bp.post(API_PREFIX + "<guild_id>/levels/card-reset")
+def api_level_card_reset(guild_id: str):
+    return _forward(guild_id, "POST", "/levels/card-reset", body=True)
 
 
 @bp.put(API_PREFIX + "<guild_id>/personalization/<field>")
