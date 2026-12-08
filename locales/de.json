@@ -122,6 +122,7 @@
         "security": "Sicherheit",
         "sticky_roles": "Persistente Rollen",
         "personalization": "Bot-Profil",
+        "levels": "Level",
         "user": "Andere (muss zu \"Meine Apps\" hinzugefügt werden)"
     },
     "cmd": {
@@ -208,7 +209,24 @@
         "sticky_roles_list": "Zeigt die Einstellungen und die Liste gespeicherter Rollen",
         "personalization_avatar": "Setzt den Avatar des Bots nur auf diesem Server",
         "personalization_banner": "Setzt das Banner des Bots nur auf diesem Server",
-        "personalization_reset": "Setzt Avatar und/oder Banner des Bots auf diesem Server zurück"
+        "personalization_reset": "Setzt Avatar und/oder Banner des Bots auf diesem Server zurück",
+        "level": "Zeigt die Levelkarte eines Mitglieds (Level, XP, Serverrang)",
+        "leaderboard": "Zeigt die Level-Rangliste des Servers",
+        "levels_system": "Das gesamte Levelsystem ein- oder ausschalten",
+        "levels_text": "XP für Textnachrichten ein- oder ausschalten",
+        "levels_voice": "XP für Sprachkanäle ein- oder ausschalten",
+        "levels_settings": "Die aktuellen Einstellungen des Levelsystems anzeigen",
+        "levels_blacklist_role": "Eine Rolle zur Level-Blacklist hinzufügen oder entfernen",
+        "levels_blacklist_channel": "Einen Kanal oder eine Kategorie zur Level-Blacklist hinzufügen oder entfernen",
+        "levels_blacklist_list": "Die Level-Blacklist anzeigen",
+        "levels_formula_set": "Formel für das nächste Level festlegen (N ist das aktuelle Level)",
+        "levels_formula_reset": "Die Standardformel für das nächste Level wiederherstellen",
+        "levels_xp_message": "XP pro Nachricht festlegen",
+        "levels_xp_voice": "XP pro Minute im Sprachkanal festlegen",
+        "levels_reward": "Belohnung für Level oder Sprachaktivität festlegen oder löschen (ohne Rollen: löschen)",
+        "levels_rewards": "Alle Level-Belohnungen anzeigen",
+        "levels_set_level": "Level eines Mitglieds festlegen (die XP werden auf den Levelanfang gesetzt)",
+        "levels_set_xp": "XP eines Mitglieds im aktuellen Level festlegen (das Level bleibt gleich)"
     },
     "cta": {
         "title": "Füge Devi hinzu und richte ihn in wenigen Minuten ein",

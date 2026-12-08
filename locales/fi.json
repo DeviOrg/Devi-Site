@@ -122,6 +122,7 @@
         "security": "Turvallisuus",
         "sticky_roles": "Pysyvät roolit",
         "personalization": "Botin profiili",
+        "levels": "Tasot",
         "user": "Muu (edellyttää lisäämistä \"Omat sovellukset\" -osioon)"
     },
     "cmd": {
@@ -208,7 +209,24 @@
         "sticky_roles_list": "Näyttää pysyvien roolien asetukset ja säilytettävät roolit",
         "personalization_avatar": "Asettaa botin avatarin vain tälle palvelimelle",
         "personalization_banner": "Asettaa botin bannerin vain tälle palvelimelle",
-        "personalization_reset": "Palauttaa botin avatarin ja/tai bannerin tällä palvelimella"
+        "personalization_reset": "Palauttaa botin avatarin ja/tai bannerin tällä palvelimella",
+        "level": "Näyttää jäsenen tasokortin (taso, XP, sijoitus palvelimella)",
+        "leaderboard": "Näyttää palvelimen tasolistan",
+        "levels_system": "Ota koko tasojärjestelmä käyttöön tai pois käytöstä",
+        "levels_text": "Ota XP tekstiviesteistä käyttöön tai pois käytöstä",
+        "levels_voice": "Ota XP puhekanavista käyttöön tai pois käytöstä",
+        "levels_settings": "Näytä tasojärjestelmän nykyiset asetukset",
+        "levels_blacklist_role": "Lisää rooli tasojen estolistalle tai poista se sieltä",
+        "levels_blacklist_channel": "Lisää kanava tai kategoria tasojen estolistalle tai poista se sieltä",
+        "levels_blacklist_list": "Näytä tasojen estolista",
+        "levels_formula_set": "Aseta seuraavan tason kaava (N on nykyinen taso)",
+        "levels_formula_reset": "Palauta seuraavan tason oletuskaava",
+        "levels_xp_message": "Aseta viestistä saatava XP",
+        "levels_xp_voice": "Aseta puhekanavassa minuutissa saatava XP",
+        "levels_reward": "Aseta tai poista tason tai puheaktiivisuuden palkinto (ilman rooleja poistetaan)",
+        "levels_rewards": "Näytä kaikki tasopalkinnot",
+        "levels_set_level": "Aseta jäsenen taso (XP muuttuu kyseisen tason alkuun)",
+        "levels_set_xp": "Aseta jäsenen XP nykyisen tason sisällä (taso ei muutu)"
     },
     "cta": {
         "title": "Lisää Devi ja määritä se muutamassa minuutissa",

@@ -122,6 +122,7 @@
         "security": "Security",
         "sticky_roles": "Sticky roles",
         "personalization": "Bot profile",
+        "levels": "Levels",
         "user": "Other (requires adding to \"My Apps\")"
     },
     "cmd": {
@@ -208,7 +209,24 @@
         "sticky_roles_list": "Shows the sticky roles settings and kept roles",
         "personalization_avatar": "Sets the bot's avatar on this server only",
         "personalization_banner": "Sets the bot's banner on this server only",
-        "personalization_reset": "Resets the bot's avatar and/or banner on this server"
+        "personalization_reset": "Resets the bot's avatar and/or banner on this server",
+        "level": "Show a member's level card (level, XP, server rank)",
+        "leaderboard": "Show the server's level leaderboard",
+        "levels_system": "Turn the whole level system on or off",
+        "levels_text": "Turn XP for text messages on or off",
+        "levels_voice": "Turn XP for voice channels on or off",
+        "levels_settings": "Show the current level system settings",
+        "levels_blacklist_role": "Add a role to the level blacklist or remove it",
+        "levels_blacklist_channel": "Add a channel or category to the level blacklist or remove it",
+        "levels_blacklist_list": "Show the level blacklist",
+        "levels_formula_set": "Set the next level formula (N is the current level)",
+        "levels_formula_reset": "Restore the default next level formula",
+        "levels_xp_message": "Set the XP awarded for a message",
+        "levels_xp_voice": "Set the XP awarded per minute in a voice channel",
+        "levels_reward": "Set or delete a reward for a level or voice activity (leave both roles empty to delete)",
+        "levels_rewards": "Show all level rewards",
+        "levels_set_level": "Set a member's level (their XP becomes the start of that level)",
+        "levels_set_xp": "Set a member's XP inside their current level (the level does not change)"
     },
     "cta": {
         "title": "Add Devi and set it up in a couple of minutes",
