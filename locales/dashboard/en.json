@@ -419,7 +419,7 @@
                 "label": "Manage Bot Personalization"
             },
             "ManageLevelSystem": {
-                "desc": "Configure the level system, rewards and member levels through the dashboard or /levels.",
+                "desc": "Configure the level system, rewards and member levels through the dashboard or /levels config.",
                 "label": "Manage Level System"
             }
         }

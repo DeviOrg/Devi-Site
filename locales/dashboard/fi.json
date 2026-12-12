@@ -419,7 +419,7 @@
                 "label": "Hallitse botin mukautusta"
             },
             "ManageLevelSystem": {
-                "desc": "Määritä tasojärjestelmä, palkinnot ja jäsenten tasot hallintapaneelissa tai komennolla /levels.",
+                "desc": "Määritä tasojärjestelmä, palkinnot ja jäsenten tasot hallintapaneelissa tai komennolla /levels config.",
                 "label": "Hallitse tasojärjestelmää"
             }
         }

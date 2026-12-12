@@ -419,7 +419,7 @@
                 "label": "Bot-Personalisierung verwalten"
             },
             "ManageLevelSystem": {
-                "desc": "Levelsystem, Belohnungen und Level von Mitgliedern über das Dashboard oder /levels konfigurieren.",
+                "desc": "Levelsystem, Belohnungen und Level von Mitgliedern über das Dashboard oder /levels config konfigurieren.",
                 "label": "Levelsystem verwalten"
             }
         }

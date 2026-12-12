@@ -419,7 +419,7 @@
                 "label": "Gestionar personalización del bot"
             },
             "ManageLevelSystem": {
-                "desc": "Configura el sistema de niveles, las recompensas y los niveles de los miembros desde el panel o con /levels.",
+                "desc": "Configura el sistema de niveles, las recompensas y los niveles de los miembros desde el panel o con /levels config.",
                 "label": "Administrar el sistema de niveles"
             }
         }
