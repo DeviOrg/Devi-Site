@@ -149,7 +149,6 @@
         "ai_clear": "Poistaa tekoälykeskustelun historian",
         "ai_key": "Asettaa Gemini API -avaimen tekoälytoimintoja varten",
         "clear": "Poistaa määritetyn määrän viestejä kanavalta",
-        "set_log_channel": "Asettaa lokijärjestelmän kanavan",
         "language": "Asettaa botin kielen tälle palvelimelle",
         "command_id": "Palauttaa Devi-komennon tunnuksen",
         "temp_role": "Antaa jäsenelle roolin rajoitetuksi ajaksi",
@@ -212,7 +211,8 @@
         "personalization_reset": "Palauttaa botin avatarin ja/tai bannerin tällä palvelimella",
         "level_user": "Näyttää jäsenen tasokortin (taso, XP, sijoitus palvelimella)",
         "level_leaderboard": "Näyttää palvelimen tasolistan",
-        "level_config": "Avaa tasojärjestelmän asetukset"
+        "level_config": "Avaa tasojärjestelmän asetukset",
+        "logs": "Määritä lokit: lokikanava ja tapahtumaluokat"
     },
     "cta": {
         "title": "Lisää Devi ja määritä se muutamassa minuutissa",

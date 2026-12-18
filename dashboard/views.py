@@ -478,6 +478,11 @@ def api_log_channel(guild_id: str):
     return _forward(guild_id, "PUT", "/log-channel", body=True)
 
 
+@bp.put(API_PREFIX + "<guild_id>/log-categories")
+def api_log_categories(guild_id: str):
+    return _forward(guild_id, "PUT", "/log-categories", body=True)
+
+
 @bp.put(API_PREFIX + "<guild_id>/birthday-channel")
 def api_birthday_channel(guild_id: str):
     return _forward(guild_id, "PUT", "/birthday-channel", body=True)

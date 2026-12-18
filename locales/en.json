@@ -149,7 +149,6 @@
         "ai_clear": "Clears the AI conversation history",
         "ai_key": "Sets the Gemini API key the AI features need",
         "clear": "Deletes a given number of messages in a channel",
-        "set_log_channel": "Sets the channel used for logs",
         "language": "Sets the bot's language for this server",
         "command_id": "Returns the ID of a Devi command",
         "temp_role": "Gives a member a role for a limited time",
@@ -212,7 +211,8 @@
         "personalization_reset": "Resets the bot's avatar and/or banner on this server",
         "level_user": "Show a member's level card (level, XP, server rank)",
         "level_leaderboard": "Show the server's level leaderboard",
-        "level_config": "Open the level system settings"
+        "level_config": "Open the level system settings",
+        "logs": "Configure the logs: the log channel and the event categories"
     },
     "cta": {
         "title": "Add Devi and set it up in a couple of minutes",

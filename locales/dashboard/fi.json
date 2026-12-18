@@ -132,7 +132,83 @@
     "logs": {
         "label": "Lokikanava",
         "off": "Pois (lokeja ei lähetetä)",
-        "hint": "Devi tarvitsee oikeuden nähdä tämä kanava ja kirjoittaa siihen."
+        "hint": "Devi tarvitsee oikeuden nähdä tämä kanava ja kirjoittaa siihen.",
+        "cats_title": "Lokiluokat",
+        "cats_hint": "Valitse, mistä tapahtumista Devi kirjoittaa lokikanavalle. Näiden asetusten muutokset kirjataan aina.",
+        "enable_all": "Ota kaikki käyttöön",
+        "disable_all": "Poista kaikki käytöstä",
+        "counter": "{count}/{total} käytössä",
+        "none_enabled": "Kaikki luokat ovat pois päältä — mitään ei kirjata.",
+        "categories": {
+            "messages": {
+                "name": "Viestit",
+                "description": "Muokatut, poistetut ja massapoistetut viestit: vanha teksti, kirjoittaja ja poistaja"
+            },
+            "voice": {
+                "name": "Puhe- ja lavakanavat",
+                "description": "Puhe- ja lavakanaviin liittyminen, poistuminen ja vaihto sekä lavan alku, loppu ja aihe"
+            },
+            "members": {
+                "name": "Jäsenet",
+                "description": "Jäsen liittyy palvelimelle tai poistuu, lempinimen muutokset"
+            },
+            "roles": {
+                "name": "Roolit",
+                "description": "Jäsenten roolit, väliaikaiset ja tahmeat roolit sekä palvelimen roolien luonti, muokkaus ja poisto"
+            },
+            "moderation": {
+                "name": "Moderointi",
+                "description": "Potkut, porttikiellot, aikakatkaisut, väliaikaiset porttikiellot, hunajapurkin saaliit ja /clear"
+            },
+            "warns": {
+                "name": "Varoitukset",
+                "description": "Annetut, poistetut, vanhentuneet ja päättyneet varoitukset"
+            },
+            "commands": {
+                "name": "Komennot",
+                "description": "Jokainen käytetty slash-komento parametreineen"
+            },
+            "music": {
+                "name": "Musiikki",
+                "description": "Musiikkisoittimen toiminnot: kappaleet, tauko, ohitus, pysäytys, toisto"
+            },
+            "temp_voices": {
+                "name": "Väliaikaiset puhekanavat",
+                "description": "Väliaikaiset puhekanavat: nimeäminen, raja, lukitus, porttikiellot, omistajan vaihto"
+            },
+            "channels": {
+                "name": "Kanavat",
+                "description": "Luodut, poistetut ja muokatut kanavat: nimi, aihe, hidastus, kategoria ja oikeuksien ohitukset"
+            },
+            "server": {
+                "name": "Palvelin",
+                "description": "Palvelimen nimi, kuvake, banneri, omistaja ja turva-asetukset; emojit ja tarrat"
+            },
+            "invites": {
+                "name": "Kutsut",
+                "description": "Luodut tai poistetut kutsut: koodi, kanava, kutsuja, käyttökerrat ja vanheneminen"
+            },
+            "threads": {
+                "name": "Säikeet",
+                "description": "Luodut, poistetut, nimetyt uudelleen, arkistoidut tai lukitut säikeet ja foorumipostaukset"
+            },
+            "events": {
+                "name": "Tapahtumat",
+                "description": "Ajastetut tapahtumat luotu, muokattu tai poistettu: nimi, aika, paikka ja tila"
+            },
+            "giveaways": {
+                "name": "Arvonnat",
+                "description": "Arvonnat aloitettu, päättynyt ja arvottu uudelleen, osallistujat ja voittajat"
+            },
+            "permissions": {
+                "name": "Botin oikeudet",
+                "description": "Devin oikeuksien muutokset: kuka sai tai menetti pääsyn botin toimintoihin"
+            },
+            "settings": {
+                "name": "Botin asetukset",
+                "description": "Botin asetukset: syntymäpäiväkanava, avatar ja banneri, verkkopaneelin muutokset"
+            }
+        }
     },
     "birthdays": {
         "label": "Syntymäpäiväkanava",

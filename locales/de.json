@@ -149,7 +149,6 @@
         "ai_clear": "Löscht deinen KI-Gesprächsverlauf",
         "ai_key": "Legt einen Gemini-API-Schlüssel für KI-Funktionen fest",
         "clear": "Löscht eine bestimmte Anzahl von Nachrichten aus einem Kanal",
-        "set_log_channel": "Legt den Kanal für das Protokollsystem fest",
         "language": "Legt die Bot-Sprache für diesen Server fest",
         "command_id": "Gibt die ID eines Devi-Befehls zurück",
         "temp_role": "Gibt einem Mitglied für eine begrenzte Zeit eine Rolle",
@@ -212,7 +211,8 @@
         "personalization_reset": "Setzt Avatar und/oder Banner des Bots auf diesem Server zurück",
         "level_user": "Zeigt die Levelkarte eines Mitglieds (Level, XP, Serverrang)",
         "level_leaderboard": "Zeigt die Level-Rangliste des Servers",
-        "level_config": "Öffnet die Einstellungen des Levelsystems"
+        "level_config": "Öffnet die Einstellungen des Levelsystems",
+        "logs": "Logs einrichten: Log-Kanal und Ereigniskategorien"
     },
     "cta": {
         "title": "Füge Devi hinzu und richte ihn in wenigen Minuten ein",

@@ -132,7 +132,83 @@
     "logs": {
         "label": "Log channel",
         "off": "Off (don't post logs)",
-        "hint": "Devi needs permission to view and send messages in this channel."
+        "hint": "Devi needs permission to view and send messages in this channel.",
+        "cats_title": "Log categories",
+        "cats_hint": "Choose which events Devi writes to the log channel. Changes to these settings are always logged.",
+        "enable_all": "Enable all",
+        "disable_all": "Disable all",
+        "counter": "{count} of {total} enabled",
+        "none_enabled": "All categories are off — nothing will be logged.",
+        "categories": {
+            "messages": {
+                "name": "Messages",
+                "description": "Edited, deleted and bulk-deleted messages: old text, author and who deleted it"
+            },
+            "voice": {
+                "name": "Voice & stages",
+                "description": "Joining, leaving and switching voice and stage channels, stage start, end and topic"
+            },
+            "members": {
+                "name": "Members",
+                "description": "A member joins or leaves the server, nickname changes"
+            },
+            "roles": {
+                "name": "Roles",
+                "description": "Member role changes, temporary and sticky roles, and server roles created, edited or deleted"
+            },
+            "moderation": {
+                "name": "Moderation",
+                "description": "Kicks, bans, unbans, timeouts, temporary bans, honeypot catches and /clear"
+            },
+            "warns": {
+                "name": "Warnings",
+                "description": "Warnings issued, removed, marked as old or expired"
+            },
+            "commands": {
+                "name": "Commands",
+                "description": "Every slash command used, with its parameters"
+            },
+            "music": {
+                "name": "Music",
+                "description": "Music player actions: tracks added, pause, skip, stop, loop"
+            },
+            "temp_voices": {
+                "name": "Temporary voices",
+                "description": "Temporary voice channels: rename, limit, lock, bans, ownership changes"
+            },
+            "channels": {
+                "name": "Channels",
+                "description": "Channels created, deleted or edited: name, topic, slowmode, category and permission overwrites"
+            },
+            "server": {
+                "name": "Server",
+                "description": "Server name, icon, banner, owner and security settings; custom emojis and stickers"
+            },
+            "invites": {
+                "name": "Invites",
+                "description": "Invite links created or deleted: code, channel, inviter, uses and expiry"
+            },
+            "threads": {
+                "name": "Threads",
+                "description": "Threads and forum posts created, deleted, renamed, archived or locked"
+            },
+            "events": {
+                "name": "Events",
+                "description": "Scheduled events created, edited or deleted: name, time, location and status"
+            },
+            "giveaways": {
+                "name": "Giveaways",
+                "description": "Giveaways started, ended and rerolled, with the participants and winners"
+            },
+            "permissions": {
+                "name": "Bot permissions",
+                "description": "Changes to Devi's permissions: who got or lost which access to the bot's features"
+            },
+            "settings": {
+                "name": "Bot settings",
+                "description": "Bot setting changes: birthday channel, bot avatar and banner, website dashboard edits"
+            }
+        }
     },
     "birthdays": {
         "label": "Birthday channel",

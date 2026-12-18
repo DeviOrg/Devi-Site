@@ -459,6 +459,7 @@ a.server-card__name::after {  /* the whole card is the click target */
 .perm__label { font-weight: 600; }
 .perm__code { margin-inline-start: 8px; color: var(--ink-muted); font-size: 0.76rem; font-weight: 400; }
 .perm__desc { color: var(--ink-muted); font-size: 0.88rem; }
+.log-cats-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; }
 
 .switch { position: relative; flex: none; width: 44px; height: 26px; margin-top: 1px; }
 .switch input {

@@ -149,7 +149,6 @@
         "ai_clear": "Elimina el historial de conversación con la IA",
         "ai_key": "Establece la clave de la API de Gemini para el funcionamiento de la IA",
         "clear": "Elimina la cantidad indicada de mensajes del canal",
-        "set_log_channel": "Establece el canal del sistema de registros",
         "language": "Establece el idioma del bot para este servidor",
         "command_id": "Devuelve el ID de un comando de Devi",
         "temp_role": "Da un rol a un miembro por tiempo limitado",
@@ -212,7 +211,8 @@
         "personalization_reset": "Restablece el avatar y/o el banner del bot en este servidor",
         "level_user": "Muestra la tarjeta de nivel de un miembro (nivel, XP, puesto en el servidor)",
         "level_leaderboard": "Muestra la clasificación de niveles del servidor",
-        "level_config": "Abre la configuración del sistema de niveles"
+        "level_config": "Abre la configuración del sistema de niveles",
+        "logs": "Configura los registros: canal y categorías de eventos"
     },
     "cta": {
         "title": "Agrega a Devi y configúralo en un par de minutos",

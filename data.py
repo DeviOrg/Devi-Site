@@ -91,7 +91,7 @@ COMMAND_GROUPS = [
         "icon": "⚙️",
         "commands": [
             ("clear", "/clear"),
-            ("set_log_channel", "/set_log_channel"),
+            ("logs", "/logs"),
             ("language", "/language"),
             ("command_id", "/command_id"),
             ("temp_role", "/temp_role"),

@@ -132,7 +132,83 @@
     "logs": {
         "label": "Canal de registros",
         "off": "Desactivado (no se envían registros)",
-        "hint": "Devi necesita permiso para ver este canal y escribir en él."
+        "hint": "Devi necesita permiso para ver este canal y escribir en él.",
+        "cats_title": "Categorías de registros",
+        "cats_hint": "Elige de qué eventos escribe Devi en el canal de registros. Los cambios en estos ajustes siempre se registran.",
+        "enable_all": "Activar todas",
+        "disable_all": "Desactivar todas",
+        "counter": "{count} de {total} activadas",
+        "none_enabled": "Todas las categorías están desactivadas: no se registrará nada.",
+        "categories": {
+            "messages": {
+                "name": "Mensajes",
+                "description": "Mensajes editados, eliminados y borrados en masa: texto anterior, autor y quién los borró"
+            },
+            "voice": {
+                "name": "Voz y escenarios",
+                "description": "Entrar, salir y cambiar de canales de voz y escenarios, inicio, fin y tema del escenario"
+            },
+            "members": {
+                "name": "Miembros",
+                "description": "Un miembro entra o sale del servidor, cambios de apodo"
+            },
+            "roles": {
+                "name": "Roles",
+                "description": "Roles de miembros, roles temporales y fijos, y roles del servidor creados, editados o eliminados"
+            },
+            "moderation": {
+                "name": "Moderación",
+                "description": "Expulsiones, baneos, desbaneos, aislamientos, baneos temporales, capturas del honeypot y /clear"
+            },
+            "warns": {
+                "name": "Advertencias",
+                "description": "Advertencias emitidas, eliminadas, marcadas como antiguas o vencidas"
+            },
+            "commands": {
+                "name": "Comandos",
+                "description": "Cada comando de barra usado, con sus parámetros"
+            },
+            "music": {
+                "name": "Música",
+                "description": "Acciones del reproductor: pistas añadidas, pausa, saltar, detener, repetir"
+            },
+            "temp_voices": {
+                "name": "Voces temporales",
+                "description": "Canales de voz temporales: renombrar, límite, bloqueo, baneos, cambio de propietario"
+            },
+            "channels": {
+                "name": "Canales",
+                "description": "Canales creados, eliminados o editados: nombre, tema, modo lento, categoría y permisos"
+            },
+            "server": {
+                "name": "Servidor",
+                "description": "Nombre, icono, banner, propietario y ajustes de seguridad del servidor; emojis y stickers"
+            },
+            "invites": {
+                "name": "Invitaciones",
+                "description": "Invitaciones creadas o eliminadas: código, canal, creador, usos y caducidad"
+            },
+            "threads": {
+                "name": "Hilos",
+                "description": "Hilos y publicaciones de foro creados, eliminados, renombrados, archivados o bloqueados"
+            },
+            "events": {
+                "name": "Eventos",
+                "description": "Eventos programados creados, editados o eliminados: nombre, hora, lugar y estado"
+            },
+            "giveaways": {
+                "name": "Sorteos",
+                "description": "Sorteos iniciados, finalizados y repetidos, con participantes y ganadores"
+            },
+            "permissions": {
+                "name": "Permisos del bot",
+                "description": "Cambios en los permisos de Devi: quién obtuvo o perdió acceso a las funciones del bot"
+            },
+            "settings": {
+                "name": "Ajustes del bot",
+                "description": "Cambios en los ajustes del bot: canal de cumpleaños, avatar y banner, ediciones en el panel web"
+            }
+        }
     },
     "birthdays": {
         "label": "Canal de cumpleaños",

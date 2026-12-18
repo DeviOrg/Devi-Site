@@ -132,7 +132,83 @@
     "logs": {
         "label": "Log-Kanal",
         "off": "Aus (keine Logs senden)",
-        "hint": "Devi braucht die Berechtigung, diesen Kanal zu sehen und darin zu schreiben."
+        "hint": "Devi braucht die Berechtigung, diesen Kanal zu sehen und darin zu schreiben.",
+        "cats_title": "Log-Kategorien",
+        "cats_hint": "Wähle, welche Ereignisse Devi in den Log-Kanal schreibt. Änderungen an diesen Einstellungen werden immer protokolliert.",
+        "enable_all": "Alle aktivieren",
+        "disable_all": "Alle deaktivieren",
+        "counter": "{count} von {total} aktiviert",
+        "none_enabled": "Alle Kategorien sind aus — es wird nichts protokolliert.",
+        "categories": {
+            "messages": {
+                "name": "Nachrichten",
+                "description": "Bearbeitete, gelöschte und massenhaft gelöschte Nachrichten: alter Text, Autor, Löscher"
+            },
+            "voice": {
+                "name": "Sprach- & Bühnenkanäle",
+                "description": "Beitritt, Verlassen und Wechsel von Sprach- und Bühnenkanälen, Start, Ende und Thema der Bühne"
+            },
+            "members": {
+                "name": "Mitglieder",
+                "description": "Ein Mitglied tritt dem Server bei oder verlässt ihn, Nickname-Änderungen"
+            },
+            "roles": {
+                "name": "Rollen",
+                "description": "Mitgliederrollen, temporäre und Sticky-Rollen sowie erstellte, bearbeitete, gelöschte Serverrollen"
+            },
+            "moderation": {
+                "name": "Moderation",
+                "description": "Kicks, Banns, Entbannungen, Timeouts, temporäre Banns, Honeypot-Treffer und /clear"
+            },
+            "warns": {
+                "name": "Verwarnungen",
+                "description": "Ausgesprochene, entfernte, veraltete und abgelaufene Verwarnungen"
+            },
+            "commands": {
+                "name": "Befehle",
+                "description": "Jeder verwendete Slash-Befehl mit seinen Parametern"
+            },
+            "music": {
+                "name": "Musik",
+                "description": "Aktionen des Musikplayers: Titel hinzugefügt, Pause, Überspringen, Stopp, Wiederholung"
+            },
+            "temp_voices": {
+                "name": "Temporäre Sprachkanäle",
+                "description": "Temporäre Sprachkanäle: Umbenennen, Limit, Sperre, Banns, Besitzerwechsel"
+            },
+            "channels": {
+                "name": "Kanäle",
+                "description": "Erstellte, gelöschte oder bearbeitete Kanäle: Name, Thema, Langsammodus, Kategorie, Rechte"
+            },
+            "server": {
+                "name": "Server",
+                "description": "Servername, Icon, Banner, Besitzer und Sicherheitseinstellungen; Emojis und Sticker"
+            },
+            "invites": {
+                "name": "Einladungen",
+                "description": "Erstellte oder gelöschte Einladungen: Code, Kanal, Ersteller, Nutzungen und Ablauf"
+            },
+            "threads": {
+                "name": "Threads",
+                "description": "Threads und Forenbeiträge: erstellt, gelöscht, umbenannt, archiviert oder gesperrt"
+            },
+            "events": {
+                "name": "Events",
+                "description": "Geplante Events erstellt, bearbeitet oder gelöscht: Name, Zeit, Ort und Status"
+            },
+            "giveaways": {
+                "name": "Gewinnspiele",
+                "description": "Gewinnspiele gestartet, beendet und neu ausgelost, mit Teilnehmern und Gewinnern"
+            },
+            "permissions": {
+                "name": "Bot-Rechte",
+                "description": "Änderungen an Devis Rechten: wer welchen Zugriff auf die Bot-Funktionen bekam oder verlor"
+            },
+            "settings": {
+                "name": "Bot-Einstellungen",
+                "description": "Bot-Einstellungen: Geburtstagskanal, Bot-Avatar und -Banner, Änderungen im Web-Dashboard"
+            }
+        }
     },
     "birthdays": {
         "label": "Geburtstagskanal",
