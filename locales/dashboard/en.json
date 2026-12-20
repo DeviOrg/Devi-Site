@@ -290,7 +290,14 @@
         "missing_hint": "One or more saved roles no longer exist. Remove them from the list before saving.",
         "unassignable": "Devi cannot restore this role (check its position and the bot's Manage Roles permission).",
         "bot_perms": "Devi needs the Manage Roles permission and a role position above every role you want to restore.",
-        "limit": "Selected roles: {count} / {max}"
+        "limit": "Selected roles: {count} / {max}",
+        "mode_label": "Mode",
+        "mode_hint": "Each mode has its own list, so switching does not erase the other one.",
+        "mode_include": "Only the selected roles",
+        "mode_exclude": "All roles except the selected",
+        "roles_label_exclude": "Roles never to keep",
+        "roles_hint_exclude": "Every eligible role is kept except the ones in this list. Leave it empty to keep all of them.",
+        "all_roles_exclude": "No roles are excluded — all eligible roles will be kept when sticky roles are enabled."
     },
     "levels": {
         "tab_settings": "Settings",

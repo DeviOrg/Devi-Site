@@ -290,7 +290,14 @@
         "missing_hint": "Uno o más roles guardados ya no existen. Quítalos de la lista antes de guardar.",
         "unassignable": "Devi no puede restaurar este rol (revisa su posición y el permiso Administrar roles del bot).",
         "bot_perms": "Devi necesita el permiso Administrar roles y una posición superior a todos los roles que quieras restaurar.",
-        "limit": "Roles seleccionados: {count} / {max}"
+        "limit": "Roles seleccionados: {count} / {max}",
+        "mode_label": "Modo",
+        "mode_hint": "Cada modo tiene su propia lista, así que al cambiar no se borra la otra.",
+        "mode_include": "Solo los roles seleccionados",
+        "mode_exclude": "Todos los roles menos los seleccionados",
+        "roles_label_exclude": "Roles que no se conservarán",
+        "roles_hint_exclude": "Se conservan todos los roles válidos excepto los de esta lista. Déjala vacía para conservar todos.",
+        "all_roles_exclude": "No hay roles excluidos: al activar la función se conservarán todos los roles válidos."
     },
     "levels": {
         "tab_settings": "Ajustes",

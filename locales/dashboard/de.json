@@ -290,7 +290,14 @@
         "missing_hint": "Mindestens eine gespeicherte Rolle existiert nicht mehr. Entferne sie aus der Liste, bevor du speicherst.",
         "unassignable": "Devi kann diese Rolle nicht wiederherstellen (prüfe die Rollenposition und die Berechtigung „Rollen verwalten“ des Bots).",
         "bot_perms": "Devi benötigt die Berechtigung „Rollen verwalten“ und muss in der Rollenliste über allen Rollen stehen, die wiederhergestellt werden sollen.",
-        "limit": "Ausgewählte Rollen: {count} / {max}"
+        "limit": "Ausgewählte Rollen: {count} / {max}",
+        "mode_label": "Modus",
+        "mode_hint": "Jeder Modus hat seine eigene Liste, daher bleibt die andere beim Wechseln erhalten.",
+        "mode_include": "Nur ausgewählte Rollen",
+        "mode_exclude": "Alle Rollen außer den ausgewählten",
+        "roles_label_exclude": "Rollen, die nie gespeichert werden",
+        "roles_hint_exclude": "Alle geeigneten Rollen werden gespeichert, außer denen in dieser Liste. Lasse sie leer, um alle zu speichern.",
+        "all_roles_exclude": "Keine Rollen ausgenommen — wenn die Funktion aktiviert ist, werden alle geeigneten Rollen gespeichert."
     },
     "levels": {
         "tab_settings": "Einstellungen",
