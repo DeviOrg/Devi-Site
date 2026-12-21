@@ -289,8 +289,8 @@ with a copy of the picture.
 1. **Bot**, `cogs/dashboard_api.py`: add the name to `SECTIONS` (and to `ADMIN_SECTIONS` if it is an admin
    section), put its state into the snapshot and add a handler and a route.
 2. **Site**, `dashboard/views.py`: add a route that forwards to the bot, and update `SECTION_COUNT`.
-3. **Site**, `static/js/dashboard.js`: add the name to `ORDER`, `ICONS` and `PANELS`, write the panel, and handle
-   its state in `initForms` and `isDirty`.
+3. **Site**, `static/js/dashboard/`: add the name to `ORDER` and `ICONS` (`state.js`), write the panel in
+   `panels/`, register it in `panels/index.js`, and handle its state in `initForms` and `isDirty` (`app/forms.js`).
 4. **Site**, `locales/dashboard/*.json`: add `sections.<name>`, the strings of the panel and the new error codes
    to every language.
 
@@ -312,7 +312,7 @@ locales/dashboard/  Dashboard locales (one file per language)
 templates/          base.html, index.html, links.html, 404.html
 templates/dashboard/  Dashboard pages
 templates/partials/   Pieces shared with the landing page
-static/css, js/     Stylesheets and JavaScript (style.css, main.js, dashboard.css, dashboard.js)
+static/css, js/     Stylesheets and JavaScript (style.css, main.js, dashboard.css, dashboard/)
 build_static.py     Builds a single self-contained HTML file
 instance/           Created at run time: secret key and sessions (keep it, it is not in git)
 env_example.env     Template of the .env file

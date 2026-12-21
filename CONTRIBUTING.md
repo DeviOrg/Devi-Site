@@ -161,9 +161,9 @@ Keep new functionality in the module responsible for it. Avoid adding unrelated 
 - The frontend is plain JavaScript without a bundler. Keep browser code compatible with the existing scripts and avoid introducing a mandatory build step without discussing it first.
 - Use the existing Jinja templates and shared partials rather than duplicating page headers, navigation, or footer markup.
 - Keep styles in the appropriate stylesheet (`static/css/style.css` or `static/css/dashboard.css`) and reuse existing CSS variables and component conventions.
-- Keep dashboard behavior in `static/js/dashboard.js`; landing-page behavior belongs in `static/js/main.js`.
+- Keep dashboard behavior in `static/js/dashboard/` (one module per panel in `panels/`); landing-page behavior belongs in `static/js/main.js`.
 - Prefer semantic HTML and accessible controls. Preserve keyboard navigation, visible focus, labels, and responsive behavior.
-- Do not put untrusted text into the DOM as HTML. Use safe text rendering and the existing DOM helper patterns in `dashboard.js`; do not use `innerHTML` with user-controlled values.
+- Do not put untrusted text into the DOM as HTML. Use safe text rendering and the existing DOM helper patterns in `dashboard/core/dom.js`; do not use `innerHTML` with user-controlled values.
 - Preserve the Content Security Policy model. Dashboard pages use a nonce for inline scripts and restrict framing and other browser capabilities; do not weaken these protections to make a change work.
 
 ### Dashboard authorization and security
@@ -189,7 +189,7 @@ When changing an API route or payload:
 
 1. Confirm the bot API endpoint, method, request body, and response shape.
 2. Update the corresponding forwarding route in `dashboard/views.py`.
-3. Update `static/js/dashboard.js` to send and handle the new data.
+3. Update the panel in `static/js/dashboard/panels/` to send and handle the new data.
 4. Preserve status codes and localized error handling.
 5. Test both successful and denied requests against a test bot instance.
 
