@@ -68,7 +68,6 @@
     }
 
     sparkles(18);
-    g.
     window.setTimeout(function () { burst(50, 36, 70); }, 650);
     window.setTimeout(function () { burst(22, 30, 26); burst(78, 30, 26); }, 1000);
 

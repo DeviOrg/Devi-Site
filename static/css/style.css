@@ -67,7 +67,11 @@
 *::before,
 *::after { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;  /* phones must not inflate text after rotation */
+  -webkit-tap-highlight-color: transparent;
+}
 
 body {
   margin: 0;
@@ -78,6 +82,8 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  overflow-wrap: break-word;
+  overflow-x: clip;  /* a safety net: nothing may widen the page sideways (clip keeps sticky working) */
 }
 
 h1, h2, h3 {
@@ -221,6 +227,21 @@ img, svg { max-width: 100%; }
 .topbar__nav a:hover,
 .topbar__nav a[aria-current="page"] { color: var(--ink); }
 
+/* The menu and the account block are only wrappers on wide screens: their children sit
+   in the bar itself, ordered nav -> language/theme -> account. */
+.topbar__menu { display: contents; }
+.topbar__nav { order: 1; }
+.topbar__tools { order: 2; }
+.topbar__account {
+  order: 3;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-inline-start: -10px;  /* the bar's own gap is 20px, the controls are 10px apart */
+}
+.topbar__account:not(:has(*)) { display: none; }
+.topbar__burger { display: none; }
+
 .topbar__tools {
   display: flex;
   align-items: center;
@@ -276,7 +297,7 @@ img, svg { max-width: 100%; }
 
 .hero__inner {
   display: grid;
-  grid-template-columns: 1.02fr 0.98fr;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
   gap: clamp(32px, 5vw, 64px);
   align-items: center;
 }
@@ -412,6 +433,7 @@ img, svg { max-width: 100%; }
 .demo__suggest.is-shown { display: flex; }
 .demo__suggest-name { color: var(--accent); font-weight: 600; }
 .demo__suggest-desc {
+  min-width: 0;
   color: var(--ink-muted);
   font-size: 0.8rem;
   overflow: hidden;
@@ -669,7 +691,7 @@ img, svg { max-width: 100%; }
 .cta > div:first-child { flex: 1 1 340px; }
 .cta h2 { font-size: clamp(1.4rem, 1rem + 1.6vw, 2rem); max-width: 20ch; }
 .cta p { margin-top: 12px; color: var(--ink-muted); max-width: 46ch; }
-.cta__actions { display: flex; flex-wrap: wrap; gap: 12px; flex: 0 0 auto; }
+.cta__actions { display: flex; flex-wrap: wrap; gap: 12px; flex: 0 1 auto; min-width: 0; }  /* may shrink so the buttons wrap */
 
 /* ---------- footer ---------- */
 
@@ -821,7 +843,7 @@ body:has(.links-page) > main {
 /* ---------- responsive ---------- */
 
 @media (max-width: 960px) {
-  .hero__inner { grid-template-columns: 1fr; }
+  .hero__inner { grid-template-columns: minmax(0, 1fr); }
   .hero h1 { max-width: 18ch; }
   .features { grid-template-columns: repeat(2, 1fr); }
   .feature:nth-child(3n) { border-inline-end: 1px solid var(--line); }
@@ -830,20 +852,167 @@ body:has(.links-page) > main {
   .feature:nth-last-child(-n + 2) { border-block-end: 0; }
 }
 
+@media (max-width: 900px) {
+  :root { --topbar-h: 57px; }
+
+  /* ----- top bar: one slim row; navigation and account fold into a menu ----- */
+
+  .topbar__inner { gap: 8px; min-height: 56px; }
+  .brand img { width: 40px; height: 40px; }
+  .topbar__tools { margin-inline-start: auto; gap: 8px; }
+  .topbar .ghost-btn { min-width: 44px; min-height: 44px; justify-content: center; }
+  .topbar__burger { display: inline-flex; }
+  html:not(.js) .topbar__burger { display: none; }  /* without the script the menu simply stays open */
+  .topbar__burger .icon-close,
+  .topbar.is-menu-open .topbar__burger .icon-open { display: none; }
+  .topbar.is-menu-open .topbar__burger .icon-close { display: block; }
+
+  .topbar__menu {
+    position: absolute;
+    inset-inline: 0;
+    top: 100%;
+    display: grid;
+    align-content: start;
+    max-height: calc(100dvh - var(--topbar-h));
+    padding: 4px max(16px, env(safe-area-inset-right)) 18px max(16px, env(safe-area-inset-left));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 28px 40px -28px rgba(0, 0, 0, 0.55);
+  }
+  html.js .topbar:not(.is-menu-open) .topbar__menu { display: none; }
+
+  /* Dim the page under the open menu; a tap on the dimmed area closes it. */
+  .topbar.is-menu-open { backdrop-filter: none; }
+  .topbar.is-menu-open::after {
+    content: "";
+    position: fixed;
+    inset: var(--topbar-h) 0 0 0;
+    z-index: -1;
+    background: rgb(0 0 0 / 0.45);
+  }
+
+  .topbar__nav { order: 0; flex-direction: column; gap: 0; margin: 0; font-size: 1.05rem; }
+  .topbar__nav a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 52px;
+    padding-inline: 4px;
+    border-bottom: 1px solid var(--line-soft);
+    color: var(--ink);
+  }
+  .topbar__nav a::after { content: "\203A"; color: var(--ink-muted); font-size: 1.4em; line-height: 1; }  /* chevron */
+  :root[dir="rtl"] .topbar__nav a::after { content: "\2039"; }
+
+  .topbar__account { order: 0; flex-wrap: wrap; gap: 10px; margin: 0; padding-top: 14px; }
+  .topbar__account > .btn { flex: 1 1 100%; min-height: 48px; font-size: 1rem; }
+
+  /* The language list becomes a sheet hanging from the bar, so it never leaves the screen. */
+  .picker { position: static; }
+  .picker__list {
+    top: calc(100% + 6px);
+    inset-inline: auto max(16px, env(safe-area-inset-right));
+    width: min(300px, calc(100vw - 32px));
+    max-height: calc(100dvh - var(--topbar-h) - 24px);
+    overscroll-behavior: contain;
+  }
+  .picker__item { min-height: 44px; }
+}
+
 @media (max-width: 760px) {
-  .topbar__nav { display: none; }
-  .topbar__tools { margin-inline-start: auto; }
-  .topbar__cta { display: none; }
+  .shell {
+    padding-inline: max(16px, env(safe-area-inset-left)) max(16px, env(safe-area-inset-right));
+  }
+
+  /* ----- hero ----- */
+
+  .hero { padding-top: 28px; }
+  .hero__inner { gap: 28px; }
+  .hero h1 { max-width: none; font-size: clamp(1.85rem, 8.4vw, 2.4rem); }
+  .hero__sub { margin-top: 16px; font-size: 1rem; }
+  .hero__actions { flex-direction: column; gap: 10px; margin-top: 24px; }
+  .hero__actions .btn { width: 100%; min-height: 52px; }
+  .hero__note { margin-top: 14px; max-width: none; }
+
+  .demo { font-size: 0.84rem; border-radius: 20px; }
+  .demo__bar { padding: 11px 14px; }
+  .demo__feed { min-height: 0; padding: 14px; }
+  .demo__suggest { margin: 0 12px 8px; padding: 9px 12px; }
+  .demo__input { margin: 0 12px 12px; padding: 11px 14px; min-height: 44px; }
+  .demo__embed { padding: 10px 12px; }
+
+  /* Three figures side by side: the number on top, its caption below. */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 36px;
+    padding-top: 20px;
+  }
+  .stats li { flex-direction: column; align-items: flex-start; gap: 2px; font-size: 0.82rem; line-height: 1.35; hyphens: auto; }
+  .stats b { font-size: 1.5rem; line-height: 1.2; }
+
+  /* ----- sections ----- */
+
+  .section { padding: 48px 0; }
+  .section__head { margin-bottom: 24px; }
+  .section__head h2 { font-size: 1.55rem; }
+
   .features { grid-template-columns: 1fr; }
-  .links-grid { grid-template-columns: 1fr; }
-  .feature { border-inline-end: 0; }
+  .feature { padding: 20px; border-inline-end: 0; }
   .feature:nth-child(3n),
   .feature:nth-child(2n) { border-inline-end: 0; }
   .feature:nth-last-child(-n + 3),
   .feature:nth-last-child(-n + 2) { border-block-end: 1px solid var(--line); }
   .feature:last-child { border-block-end: 0; }
-  .cmd { grid-template-columns: 1fr; gap: 6px; }
-  .footer__cols { gap: 32px; }
+
+  /* ----- command finder ----- */
+
+  .finder { padding: 14px; border-radius: 20px; }
+  .finder__search { padding: 10px 12px; }
+  .finder__search input { font-size: 1rem; }  /* 16px: iOS zooms into smaller fields */
+
+  /* The group chips scroll sideways in one row instead of filling half the screen. */
+  .chips {
+    flex-wrap: nowrap;
+    margin: 14px -14px 0;
+    padding: 2px 14px 6px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip { flex: none; padding: 9px 14px; }
+
+  .cmd-list { margin-top: 18px; }
+  .cmd { grid-template-columns: 1fr; gap: 6px; padding: 12px 0; }
+  .cmd__name { max-width: 100%; overflow-wrap: anywhere; }
+
+  /* ----- call to action, footer, links page ----- */
+
+  .cta { padding: 24px 20px; border-radius: 20px; gap: 22px; }
+  .cta__actions { width: 100%; flex-direction: column; }
+  .cta__actions .btn { width: 100%; min-height: 52px; }
+
+  .footer { padding: 36px 0 calc(24px + env(safe-area-inset-bottom)); }
+  .footer__inner { gap: 28px; }
+  .footer__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; width: 100%; }
+  .footer__cols a { display: inline-block; padding-block: 3px; }
+  .footer__note { margin-top: 28px; }
+
+  .links-grid { grid-template-columns: 1fr; }
+  .link-card { padding: 18px; }
+
+  .error { min-height: 100dvh; }
+}
+
+@media (max-width: 380px) {
+  .btn--lg { padding-inline: 18px; }
+  .stats li { font-size: 0.78rem; }
+  .stats b { font-size: 1.35rem; }
+  .footer__cols { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -853,4 +1022,4 @@ body:has(.links-page) > main {
 
 /* Keep anchored sections clear of the sticky top bar. */
 .section[id],
-.hero[id] { scroll-margin-top: 84px; }
+.hero[id] { scroll-margin-top: calc(var(--topbar-h, 66px) + 18px); }

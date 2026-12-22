@@ -418,7 +418,7 @@ a.server-card__name::after {  /* the whole card is the click target */
 
 /* ---------- bot profile (avatar, banner) ---------- */
 
-.persona-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.persona-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px; }
 .persona { display: grid; gap: 12px; align-content: start; padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface-2); }
 .persona__title { margin: 0; font-size: 1rem; }
 .persona__img { display: block; border: 1px solid var(--line); background: var(--surface); object-fit: cover; }
@@ -680,56 +680,6 @@ a.server-card__name::after {  /* the whole card is the click target */
 
 /* ---------- responsive ---------- */
 
-@media (max-width: 900px) {
-  .dash__body { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-
-  .dash__nav {
-    top: 66px;
-    z-index: 8;
-    display: flex;
-    gap: 8px;
-    margin-inline: -24px;
-    padding: 10px 24px;
-    overflow-x: auto;
-    background: color-mix(in srgb, var(--bg) 92%, transparent);
-    backdrop-filter: blur(10px);
-    scrollbar-width: none;
-  }
-  .dash__nav::-webkit-scrollbar { display: none; }
-  .dash-tab { flex: none; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; }
-  .dash-tab[aria-current="page"] {
-    border-color: var(--accent);
-    background: var(--accent);
-    color: var(--accent-ink);
-    box-shadow: none;
-  }
-  .dash-tab__dot { background: currentColor; }
-
-  .perms { grid-template-columns: minmax(0, 1fr); }
-  .targets { border-inline-end: 0; border-bottom: 1px solid var(--line-soft); }
-}
-
-@media (max-width: 640px) {
-  .logout__icon { display: block; }
-  .logout__text {  /* icon only on phones; the label stays available to screen readers */
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
-  }
-  .logout__btn { padding: 8px 10px; }
-  .perm__code { display: block; margin-inline-start: 0; }
-  .user-chip__name { display: none; }
-  .server-card { flex-wrap: wrap; }
-  .server-card__action { width: 100%; }
-  .panel__head { flex-wrap: wrap; }
-  .trigger__top { flex-wrap: wrap; }
-}
-
-
 /* ---------- levels ---------- */
 
 .subtabs { display: flex; flex-wrap: wrap; gap: 6px; width: fit-content; max-width: 100%; padding: 4px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); }
@@ -739,7 +689,7 @@ a.server-card__name::after {  /* the whole card is the click target */
 .subtab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 .levels-toggles { display: grid; gap: 16px; }
-.xp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.xp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 16px; }
 .input--mono,
 .btn--mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 .btn--mono { font-size: 0.8rem; }
@@ -752,7 +702,7 @@ a.server-card__name::after {  /* the whole card is the click target */
 .formula-help summary { cursor: pointer; color: var(--ink); font-weight: 600; }
 .formula-help p { margin: 8px 0 0; overflow-wrap: anywhere; }
 
-.reward-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface-2); }
+.reward-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 16px; padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface-2); }
 .reward-form__title { grid-column: 1 / -1; margin: 0; font-size: 1rem; }
 .reward-form__wide { grid-column: 1 / -1; display: grid; gap: 10px; }
 .reward { align-items: flex-start; flex-wrap: wrap; }
@@ -794,4 +744,134 @@ a.server-card__name::after {  /* the whole card is the click target */
 
 @media (max-width: 860px) {
   .levels-members { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- phones and tablets ----------
+   Kept at the very end so these rules win over every component rule above. */
+
+@media (max-width: 900px) {
+  .dash__body { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+
+  /* The section menu becomes a row of pills that sticks under the top bar and scrolls sideways. */
+  .dash__nav {
+    top: var(--topbar-h, 66px);
+    z-index: 8;
+    display: flex;
+    gap: 8px;
+    margin-inline: calc(-1 * max(16px, env(safe-area-inset-left)));
+    padding: 10px max(16px, env(safe-area-inset-left));
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line-soft);
+    scrollbar-width: none;
+  }
+  .dash__nav::-webkit-scrollbar { display: none; }
+  .dash-tab {
+    flex: none;
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    white-space: nowrap;
+    scroll-snap-align: center;
+  }
+  .dash-tab[aria-current="page"] {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--accent-ink);
+    box-shadow: none;
+  }
+  .dash-tab__dot { background: currentColor; }
+
+  .perms { grid-template-columns: minmax(0, 1fr); }
+  .targets { max-height: 300px; overflow-y: auto; overscroll-behavior: contain; border-inline-end: 0; border-bottom: 1px solid var(--line-soft); }
+}
+
+@media (max-width: 900px) {
+  /* The account block lives in the top bar's drop-down menu on phones and tablets. */
+  .topbar__account .user-chip { flex: 1 1 0; min-width: 0; }
+  .topbar__account .user-chip__name { display: block; max-width: none; color: var(--ink); }
+  .topbar__account .logout { flex: none; }
+  .topbar__account .logout__btn { min-height: 44px; padding-inline: 16px; }
+  .topbar__account .logout__icon { display: block; }
+}
+
+@media (max-width: 640px) {
+  /* Form controls at 16px: iOS zooms into smaller fields on focus. */
+  .input,
+  .select,
+  .textarea,
+  .finder__search input { font-size: 1rem; }
+  .input,
+  .select { min-height: 46px; }
+
+  .page { padding-block: 24px 56px; }
+  .page__head { gap: 14px; margin-bottom: 24px; }
+  .page__head > .btn { width: 100%; }
+  .state { padding: 20px; }
+  .state__actions .btn { flex: 1 1 100%; }
+
+  .dash { padding-block: 16px 48px; }
+  .dash__head { gap: 10px 14px; margin-bottom: 14px; }
+  .dash__guild { flex: 1 1 100%; }
+  .dash__back { display: inline-flex; align-items: center; min-height: 40px; }
+
+  .server-card { flex-wrap: wrap; padding: 14px; }
+  .server-card__action { width: 100%; min-height: 44px; }
+
+  .panel { border-radius: 20px; }
+  .panel__head { flex-wrap: wrap; padding: 18px 16px 0; }
+  .panel__body { gap: 18px; padding: 16px; }
+  .panel__foot { padding: 14px 16px; }
+  .panel__foot .btn { flex: 1 1 auto; min-height: 44px; }
+  .panel__lead { font-size: 0.93rem; }
+
+  .field__row { grid-template-columns: minmax(0, 1fr); }
+  .sticky-add { grid-template-columns: minmax(0, 1fr); }
+  .sticky-role { flex-wrap: wrap; }
+  .btn--sm { min-height: 40px; }
+  .icon-btn { width: 40px; height: 40px; }
+
+  .perm { padding: 12px 4px; gap: 12px; }
+  .perm__code { display: block; margin-inline-start: 0; }
+  .editor { padding: 16px; }
+  .targets { padding: 12px; max-height: 260px; }
+  .target { min-height: 44px; }
+
+  .subtabs {
+    flex-wrap: nowrap;
+    width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .subtabs::-webkit-scrollbar { display: none; }
+  .subtab { flex: none; min-height: 40px; white-space: nowrap; }
+
+  .trigger__row { padding: 14px; }
+  .trigger__top { flex-wrap: wrap; }
+  .trigger-form { padding: 14px; }
+  .trigger-form__actions .btn { flex: 1 1 auto; }
+  .reply { grid-template-columns: minmax(0, 1fr); }
+  .toolbar__search { flex: 1 1 100%; }
+
+  .persona__control .btn { flex: 1 1 auto; }
+  .persona__actions .btn { flex: 1 1 auto; }
+
+  /* The save bar spans the screen and keeps clear of the home indicator. */
+  .savebar {
+    bottom: calc(10px + env(safe-area-inset-bottom));
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: 16px;
+  }
+  .savebar__actions .btn { flex: 1 1 0; min-height: 44px; }
+
+  .toasts { bottom: calc(16px + env(safe-area-inset-bottom)); }
+  .toast { font-size: 0.9rem; }
 }

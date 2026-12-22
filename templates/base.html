@@ -2,7 +2,7 @@
 <html lang="{{ lang }}" dir="{{ current_language.dir }}" data-lang="{{ lang }}">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
   <meta name="color-scheme" content="dark light">
   <title>{% block title %}{{ t("dashboard.title") }}{% endblock %} · Devi</title>
@@ -12,6 +12,7 @@
   <script nonce="{{ csp_nonce }}">
     /* Apply the saved theme before the first paint (same storage key as main.js). */
     (function () {
+      document.documentElement.classList.add("js");  /* lets the CSS fold the phone menu only when the script can open it */
       try {
         var saved = localStorage.getItem("devi-theme");
         if (saved === "light" || saved === "dark") { document.documentElement.setAttribute("data-theme", saved); }

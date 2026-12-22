@@ -192,6 +192,52 @@
         }
     });
 
+    /* ---------- phone menu ---------- */
+
+    const topbar = document.getElementById("topbar");
+    const menuToggle = document.getElementById("menu-toggle");
+
+    if (topbar && menuToggle) {
+        const picker = document.getElementById("lang-picker");
+
+        function setMenu(open) {
+            topbar.classList.toggle("is-menu-open", open);
+            menuToggle.setAttribute("aria-expanded", open ? "true" : "false");
+
+            if (open && picker) {
+                picker.open = false;
+            }
+        }
+
+        menuToggle.addEventListener("click", function () {
+            setMenu(menuToggle.getAttribute("aria-expanded") !== "true");
+        });
+
+        document.addEventListener("click", function (event) {
+            if (!topbar.contains(event.target) || event.target === topbar || event.target.closest(".topbar__menu a")) {
+                setMenu(false);
+            }
+        });
+        document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape") {
+                setMenu(false);
+                menuToggle.focus({ preventScroll: true });
+            }
+        });
+
+        if (picker) {
+            picker.addEventListener("toggle", function () {
+                if (picker.open) {
+                    setMenu(false);
+                }
+            });
+        }
+
+        window.matchMedia("(min-width: 901px)").addEventListener("change", function () {
+            setMenu(false);
+        });
+    }
+
     /* ---------- theme ---------- */
 
     const themeToggle = document.getElementById("theme-toggle");
